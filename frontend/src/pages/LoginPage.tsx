@@ -1,7 +1,20 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2, ClipboardList, GraduationCap, Sparkles, Target, Timer } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ClipboardList,
+  GraduationCap,
+  Loader2,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Timer,
+} from 'lucide-react';
 import { useAuth } from '../store/AuthContext';
+import { cn } from '../lib/utils';
 
 const FEATURES = [
   { icon: <BookOpen size={18} />, title: '7 units, fully covered', text: 'Prose, poem, supplementary, grammar and glossary — explained simply.' },
@@ -9,17 +22,110 @@ const FEATURES = [
   { icon: <Sparkles size={18} />, title: 'Smart revision', text: 'One-marks, synonyms, antonyms, spot-the-errors and memoriter poems.' },
 ];
 
+const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '').trim();
+
 export function LoginPage() {
-  const { user, signIn, signInGuest } = useAuth();
+  const { user, signIn, signInGuest, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleReady, setGoogleReady] = useState(false);
+  const [googleError, setGoogleError] = useState<string | null>(null);
+  const googleButtonRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID) return;
+    let cancelled = false;
+
+    const handleCredential = async (response: GoogleCredentialResponse) => {
+      if (cancelled) return;
+      if (!response.credential) {
+        setGoogleError('Google did not return a credential. Please try again.');
+        return;
+      }
+      setGoogleLoading(true);
+      setGoogleError(null);
+      try {
+        await signInWithGoogle(response.credential);
+        navigate('/dashboard');
+      } catch (error) {
+        setGoogleError(error instanceof Error ? error.message : 'Google Sign-In failed. Please try again.');
+      } finally {
+        if (!cancelled) setGoogleLoading(false);
+      }
+    };
+
+    const initGoogle = () => {
+      if (cancelled) return;
+      const googleId = window.google?.accounts?.id;
+      if (!googleId) {
+        setGoogleError('Google Sign-In could not be loaded. Please refresh and try again.');
+        return;
+      }
+      googleId.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleCredential,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+      });
+      const container = googleButtonRef.current;
+      if (container) {
+        const width = container.clientWidth ? Math.min(320, container.clientWidth) : 300;
+        container.innerHTML = '';
+        googleId.renderButton(container, {
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          text: 'continue_with',
+          width,
+          logo_alignment: 'left',
+        });
+        setGoogleReady(true);
+      }
+    };
+
+    const scriptId = 'google-identity-script';
+    const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
+    let script = existing;
+    if (!script) {
+      script = document.createElement('script');
+      script.id = scriptId;
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    const onLoad = () => initGoogle();
+    const onError = () => {
+      if (!cancelled) setGoogleError('Could not load Google Sign-In. Check your connection and try again.');
+    };
+
+    if (window.google?.accounts?.id) {
+      initGoogle();
+    } else {
+      script.addEventListener('load', onLoad);
+      script.addEventListener('error', onError);
+    }
+
+    return () => {
+      cancelled = true;
+      script?.removeEventListener('load', onLoad);
+      script?.removeEventListener('error', onError);
+    };
+  }, [navigate, signInWithGoogle]);
 
   if (user) return <Navigate to="/dashboard" replace />;
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleDemoSubmit = (event: FormEvent) => {
     event.preventDefault();
     signIn(name || 'SSLC Student', email || 'student@magizh.app');
+    navigate('/dashboard');
+  };
+
+  const handleGuest = () => {
+    signInGuest();
     navigate('/dashboard');
   };
 
@@ -90,57 +196,101 @@ export function LoginPage() {
           <p className="eyebrow">Welcome</p>
           <h2 className="mt-2 font-display text-3xl font-bold text-ink">Start your preparation</h2>
           <p className="mt-2 text-sm leading-6 text-muted">
-            Sign in to save your progress, bookmarks and mock exam results on this device.
+            {GOOGLE_CLIENT_ID
+              ? 'Sign in with your Google account to create your learner profile. Your progress is saved on this device.'
+              : 'Sign in to save your progress, bookmarks and mock exam results on this device.'}
           </p>
 
-          <form onSubmit={handleSubmit} className="card-white mt-7 space-y-4 p-5 sm:p-6">
-            <div>
-              <label className="label" htmlFor="login-name">Your name</label>
-              <input
-                id="login-name"
-                className="input"
-                placeholder="e.g. Priya R"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                autoComplete="name"
+          {GOOGLE_CLIENT_ID ? (
+            <div className="card-white mt-7 space-y-4 p-5 sm:p-6">
+              <div className="flex items-center gap-2.5 rounded-xl bg-accent-soft/60 px-3.5 py-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-base font-bold text-[#4285F4] shadow-sm">G</span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Google Sign-In</p>
+                  <p className="text-xs leading-5 text-muted">Secure sign-in with your Google account</p>
+                </div>
+              </div>
+
+              <div
+                ref={googleButtonRef}
+                className={cn('flex min-h-[44px] w-full justify-center overflow-hidden', googleLoading && 'pointer-events-none opacity-60')}
               />
+
+              {!googleReady && !googleError && (
+                <p className="flex items-center justify-center gap-2 text-xs text-muted">
+                  <Loader2 size={14} className="animate-spin" /> Loading Google Sign-In…
+                </p>
+              )}
+              {googleLoading && (
+                <p className="flex items-center justify-center gap-2 text-xs font-medium text-accent-strong">
+                  <Loader2 size={14} className="animate-spin" /> Verifying your Google account…
+                </p>
+              )}
+              {googleError && (
+                <p role="alert" className="flex items-start gap-2 rounded-xl bg-danger-soft px-3 py-2.5 text-xs leading-5 text-danger">
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" /> {googleError}
+                </p>
+              )}
+
+              <div className="flex items-center gap-3 py-1">
+                <span className="h-px flex-1 bg-line" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">or</span>
+                <span className="h-px flex-1 bg-line" />
+              </div>
+
+              <button type="button" className="btn-ghost w-full py-3" onClick={handleGuest}>
+                <GraduationCap size={17} />
+                Continue as guest
+              </button>
+
+              <p className="flex items-start gap-2 rounded-xl bg-accent-soft/60 px-3 py-2.5 text-xs leading-5 text-muted">
+                <ShieldCheck size={14} className="mt-0.5 shrink-0 text-success" />
+                We receive only your name, email address and profile picture from Google.
+              </p>
             </div>
-            <div>
-              <label className="label" htmlFor="login-email">Email (optional)</label>
-              <input
-                id="login-email"
-                className="input"
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                autoComplete="email"
-              />
-            </div>
+          ) : (
+            <form onSubmit={handleDemoSubmit} className="card-white mt-7 space-y-4 p-5 sm:p-6">
+              <div>
+                <label className="label" htmlFor="login-name">Your name</label>
+                <input
+                  id="login-name"
+                  className="input"
+                  placeholder="e.g. Priya R"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  autoComplete="name"
+                />
+              </div>
+              <div>
+                <label className="label" htmlFor="login-email">Email (optional)</label>
+                <input
+                  id="login-email"
+                  className="input"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  autoComplete="email"
+                />
+              </div>
 
-            <button type="submit" className="btn-primary w-full py-3">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[12px] font-bold text-[#4285F4]">G</span>
-              Continue with Google
-              <ArrowRight size={16} />
-            </button>
+              <button type="submit" className="btn-primary w-full py-3">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[12px] font-bold text-[#4285F4]">G</span>
+                Continue with Google (demo)
+                <ArrowRight size={16} />
+              </button>
 
-            <button
-              type="button"
-              className="btn-ghost w-full py-3"
-              onClick={() => {
-                signInGuest();
-                navigate('/dashboard');
-              }}
-            >
-              <GraduationCap size={17} />
-              Continue as guest
-            </button>
+              <button type="button" className="btn-ghost w-full py-3" onClick={handleGuest}>
+                <GraduationCap size={17} />
+                Continue as guest
+              </button>
 
-            <p className="flex items-start gap-2 rounded-xl bg-accent-soft/60 px-3 py-2.5 text-xs leading-5 text-muted">
-              <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-success" />
-              Demo mode: no real Google account is needed. Your data stays in this browser.
-            </p>
-          </form>
+              <p className="flex items-start gap-2 rounded-xl bg-accent-soft/60 px-3 py-2.5 text-xs leading-5 text-muted">
+                <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-success" />
+                Demo mode: real Google Sign-In is not configured in this build. Your data stays in this browser.
+              </p>
+            </form>
+          )}
 
           <div className="mt-6 grid grid-cols-3 gap-2 text-center text-[11px] text-muted">
             <div className="inline-flex flex-col items-center gap-1"><Target size={15} className="text-accent-strong" /> Exam blueprint</div>

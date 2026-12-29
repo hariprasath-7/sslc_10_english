@@ -48,7 +48,13 @@ export function ProfilePage() {
 
             <div className="mt-4 flex flex-wrap gap-2">
               <Badge tone="accent"><GraduationCap size={12} /> SSLC 2027 batch</Badge>
-              {user.isGuest ? <Badge>Guest mode</Badge> : <Badge tone="success"><ShieldCheck size={12} /> Demo Google account</Badge>}
+              {user.authProvider === 'google' ? (
+                <Badge tone="success"><ShieldCheck size={12} /> Google account</Badge>
+              ) : user.isGuest ? (
+                <Badge>Guest mode</Badge>
+              ) : (
+                <Badge tone="warning">Local demo account</Badge>
+              )}
               <Badge>Joined {formatDate(user.createdAt)}</Badge>
             </div>
 
@@ -112,7 +118,10 @@ export function ProfilePage() {
             <div className="mt-4 space-y-2.5 text-sm">
               <div className="flex items-center gap-2.5 text-body/85"><User size={15} className="text-accent-strong" /> {user.name}</div>
               <div className="flex items-center gap-2.5 text-body/85"><Mail size={15} className="text-accent-strong" /> {user.email}</div>
-              <div className="flex items-center gap-2.5 text-body/85"><Pencil size={15} className="text-accent-strong" /> Data stored locally in this browser</div>
+              <div className="flex items-center gap-2.5 text-body/85">
+                <Pencil size={15} className="text-accent-strong" />
+                {user.authProvider === 'google' ? 'Signed in with Google · progress saved on this device' : 'Data stored locally in this browser'}
+              </div>
             </div>
             <button
               className="btn-ghost mt-5 w-full border-danger/30 text-danger hover:border-danger/50 hover:bg-danger-soft"

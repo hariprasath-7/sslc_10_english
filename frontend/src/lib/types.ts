@@ -117,6 +117,11 @@ export interface UserProfile {
   avatarColor: string;
   createdAt: string;
   isGuest?: boolean;
+  googleId?: string;
+  picture?: string | null;
+  role?: string;
+  authProvider?: 'google' | 'demo' | 'guest';
+  token?: string;
 }
 
 export interface PracticeResult {

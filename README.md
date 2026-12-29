@@ -74,6 +74,31 @@ The API starts on `http://localhost:4000`. Interactive API docs are at `http://l
 | `GET /api/units/{unit_id}` | One unit |
 | `POST /api/auth/google` | Verify a Google ID token (requires `GOOGLE_CLIENT_ID`) |
 
+### Google OAuth setup
+
+The app uses **Google Identity Services** on the frontend and verifies the Google ID token on the FastAPI backend. The backend then issues its own JWT session token.
+
+1. Open Google Cloud Console → **APIs & Services → Credentials → Create credentials → OAuth client ID → Web application**.
+2. Add **Authorized JavaScript origins**:
+   - `http://localhost:5173`
+   - `https://sslc-10-english.vercel.app`
+3. No redirect URI is required for this ID-token flow.
+4. Set the same client ID in both packages:
+   - `backend/.env`: `GOOGLE_CLIENT_ID=...` and `JWT_SECRET=...`
+   - `frontend/.env.local`: `VITE_GOOGLE_CLIENT_ID=...`
+5. Generate a session secret with:
+   ```bash
+   python -c "import secrets; print(secrets.token_urlsafe(48))"
+   ```
+6. For the deployed frontend, production builds default to `https://sslc-10-english-wwhw.vercel.app` as the API base. Set `VITE_API_URL` only to override it. `VITE_GOOGLE_CLIENT_ID` must be set in the Vercel frontend project and the app must be redeployed after changing it.
+
+If `VITE_GOOGLE_CLIENT_ID` is not set, the login page falls back to local demo/guest mode. If `DATABASE_URL` is configured, verified Google users are upserted into the `users` table; otherwise the session uses the Google identity directly.
+
+| Auth endpoint | Purpose |
+| --- | --- |
+| `POST /api/auth/google` | Verify Google ID token, upsert user, return app JWT |
+| `GET /api/auth/me` | Validate `Authorization: Bearer <token>` and return the session user |
+
 ### CORS
 
 The backend allows these origins by default:
@@ -120,8 +145,8 @@ Deploy the two packages as two separate Vercel projects from this repository:
 
 ## Next phase
 
-- Connect the frontend to the backend API and replace local seed data with database-backed content
-- Google OAuth end-to-end with the `users` table
+- Persist progress, bookmarks and exam attempts to PostgreSQL for signed-in users
+- Connect the frontend content pages to database-backed API data
 - Server-backed admin CMS with review queue and PDF import jobs
 - Digitised PYQ practice sets and official 2027 blueprint
 - Tamil explanations / glossary support

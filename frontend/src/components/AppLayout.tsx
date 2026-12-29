@@ -144,7 +144,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13px] font-semibold text-ink">{user?.name}</p>
-            <p className="truncate text-[11px] text-muted">{user?.isGuest ? 'Guest mode' : 'SSLC 2027 batch'}</p>
+            <p className="truncate text-[11px] text-muted">
+              {user?.authProvider === 'google' ? 'Google account' : user?.isGuest ? 'Guest mode' : 'SSLC 2027 batch'}
+            </p>
           </div>
           <button
             onClick={() => {

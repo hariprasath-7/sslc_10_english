@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { ApiError, apiFetch, type GoogleAuthResponse } from '../lib/api';
 import type { UserProfile } from '../lib/types';
 import { uid } from '../lib/utils';
 
@@ -10,17 +11,37 @@ interface AuthContextValue {
   user: UserProfile | null;
   signIn: (name: string, email: string) => void;
   signInGuest: () => void;
+  signInWithGoogle: (idToken: string) => Promise<void>;
   signOut: () => void;
   updateName: (name: string) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function isTokenExpired(token: string) {
+  try {
+    const payloadPart = token.split('.')[1];
+    if (!payloadPart) return true;
+    const normalized = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
+    const binary = atob(normalized);
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    const payload = JSON.parse(new TextDecoder().decode(bytes)) as { exp?: number };
+    return typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+}
+
 function loadUser(): UserProfile | null {
   try {
     const raw = localStorage.getItem(USER_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as UserProfile;
+    const parsed = JSON.parse(raw) as UserProfile;
+    if (parsed.token && isTokenExpired(parsed.token)) {
+      localStorage.removeItem(USER_KEY);
+      return null;
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -43,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email: cleanEmail,
       avatarColor: AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)],
       createdAt: new Date().toISOString(),
+      authProvider: 'demo',
     };
     persistUser(next);
     setUser(next);
@@ -56,6 +78,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       avatarColor: '#7F8C6A',
       createdAt: new Date().toISOString(),
       isGuest: true,
+      authProvider: 'guest',
+    };
+    persistUser(next);
+    setUser(next);
+  }, []);
+
+  const signInWithGoogle = useCallback(async (idToken: string) => {
+    const data = await apiFetch<GoogleAuthResponse>('/api/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ idToken }),
+    });
+
+    if (!data?.token || !data?.user?.email) {
+      throw new ApiError('Google Sign-In returned an incomplete response.', 500);
+    }
+
+    const next: UserProfile = {
+      id: data.user.id,
+      googleId: data.user.googleId,
+      name: data.user.name || 'SSLC Student',
+      email: data.user.email,
+      picture: data.user.picture ?? null,
+      role: data.user.role ?? 'student',
+      avatarColor: AVATAR_COLORS[Math.abs(data.user.email.length) % AVATAR_COLORS.length],
+      createdAt: new Date().toISOString(),
+      authProvider: 'google',
+      token: data.token,
     };
     persistUser(next);
     setUser(next);
@@ -76,8 +125,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, signIn, signInGuest, signOut, updateName }),
-    [user, signIn, signInGuest, signOut, updateName],
+    () => ({ user, signIn, signInGuest, signInWithGoogle, signOut, updateName }),
+    [user, signIn, signInGuest, signInWithGoogle, signOut, updateName],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

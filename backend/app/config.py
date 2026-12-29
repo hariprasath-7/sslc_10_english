@@ -32,6 +32,8 @@ class Settings:
     client_origin_regex: str | None = os.getenv("CLIENT_ORIGIN_REGEX", DEFAULT_CLIENT_ORIGIN_REGEX).strip() or None
     database_url: str | None = os.getenv("DATABASE_URL") or None
     google_client_id: str | None = os.getenv("GOOGLE_CLIENT_ID") or None
+    jwt_secret: str | None = os.getenv("JWT_SECRET") or None
+    jwt_expires_days: int = int(os.getenv("JWT_EXPIRES_DAYS", "7"))
 
 
 settings = Settings()

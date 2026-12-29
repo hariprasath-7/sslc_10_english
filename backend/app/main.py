@@ -1,12 +1,15 @@
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, HTTPException
+import jwt
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
+from app.auth import create_session_token, decode_session_token
 from app.catalog import EXAM_BLUEPRINT, UNITS
 from app.config import settings
-from app.db import database_status
+from app.db import database_status, upsert_google_user
 
 app = FastAPI(
     title="Magizh English API",
@@ -22,6 +25,8 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
+bearer_scheme = HTTPBearer(auto_error=False)
 
 
 @app.get("/")
@@ -39,6 +44,10 @@ def health() -> dict:
         "status": "ok",
         "service": "magizh-sslc-english-api",
         "database": database_status(),
+        "auth": {
+            "googleConfigured": bool(settings.google_client_id),
+            "jwtConfigured": bool(settings.jwt_secret),
+        },
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
@@ -78,6 +87,8 @@ class GoogleAuthRequest(BaseModel):
 def google_auth(payload: GoogleAuthRequest) -> dict:
     if not settings.google_client_id:
         raise HTTPException(status_code=503, detail="Google OAuth is not configured on the server")
+    if not settings.jwt_secret:
+        raise HTTPException(status_code=503, detail="Session signing is not configured on the server")
 
     try:
         from google.auth.transport import requests as google_requests
@@ -91,14 +102,78 @@ def google_auth(payload: GoogleAuthRequest) -> dict:
     except Exception as exc:
         raise HTTPException(status_code=401, detail="Google account could not be verified") from exc
 
-    if not info.get("email"):
+    if not info.get("email") or info.get("email_verified") is False:
+        raise HTTPException(status_code=401, detail="Google account email could not be verified")
+
+    google_id = info.get("sub")
+    if not google_id:
         raise HTTPException(status_code=401, detail="Google account could not be verified")
+
+    email = info["email"]
+    name = info.get("name") or email.split("@")[0] or "SSLC Student"
+    picture = info.get("picture")
+
+    stored = upsert_google_user(google_id, email, name, picture)
+    if stored:
+        user = {
+            "id": str(stored["id"]),
+            "googleId": google_id,
+            "email": stored["email"],
+            "name": stored["name"],
+            "picture": stored.get("avatar_url"),
+            "role": stored.get("role", "student"),
+            "authProvider": "google",
+        }
+    else:
+        user = {
+            "id": f"google:{google_id}",
+            "googleId": google_id,
+            "email": email,
+            "name": name,
+            "picture": picture,
+            "role": "student",
+            "authProvider": "google",
+        }
+
+    token = create_session_token(user)
+    return {
+        "token": token,
+        "tokenType": "bearer",
+        "expiresIn": settings.jwt_expires_days * 24 * 60 * 60,
+        "user": user,
+    }
+
+
+@app.get("/api/auth/me")
+def auth_me(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+) -> dict:
+    if not settings.jwt_secret:
+        raise HTTPException(status_code=503, detail="Session signing is not configured on the server")
+    if credentials is None or not credentials.credentials:
+        raise HTTPException(
+            status_code=401,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    try:
+        payload = decode_session_token(credentials.credentials)
+    except (jwt.PyJWTError, RuntimeError) as exc:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or expired session",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from exc
 
     return {
         "user": {
-            "googleId": info.get("sub"),
-            "email": info["email"],
-            "name": info.get("name") or "SSLC Student",
-            "picture": info.get("picture"),
+            "id": str(payload["sub"]),
+            "googleId": payload.get("googleId"),
+            "email": payload.get("email"),
+            "name": payload.get("name") or "SSLC Student",
+            "picture": payload.get("picture"),
+            "role": payload.get("role", "student"),
+            "authProvider": payload.get("provider", "google"),
         }
     }
