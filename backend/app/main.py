@@ -2,13 +2,11 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from google.auth.transport import requests as google_requests
-from google.oauth2 import id_token
 from pydantic import BaseModel, Field
 
-from .catalog import EXAM_BLUEPRINT, UNITS
-from .config import settings
-from .db import database_status
+from app.catalog import EXAM_BLUEPRINT, UNITS
+from app.config import settings
+from app.db import database_status
 
 app = FastAPI(
     title="Magizh English API",
@@ -81,6 +79,9 @@ def google_auth(payload: GoogleAuthRequest) -> dict:
         raise HTTPException(status_code=503, detail="Google OAuth is not configured on the server")
 
     try:
+        from google.auth.transport import requests as google_requests
+        from google.oauth2 import id_token
+
         info = id_token.verify_oauth2_token(
             payload.idToken,
             google_requests.Request(),
