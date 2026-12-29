@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Brain, Cloud, CloudOff, HardDrive, Layers, RefreshCw } from 'lucide-react';
+import { BookMarked, Brain, Cloud, CloudOff, HardDrive, Layers, RefreshCw, Zap } from 'lucide-react';
 import { MemoriterCoach } from '../components/visual-lab/MemoriterCoach';
+import { ParagraphBlueprints } from '../components/visual-lab/ParagraphBlueprints';
+import { QuickRecallGames } from '../components/visual-lab/QuickRecallGames';
 import { VisualGrammarLab } from '../components/visual-lab/VisualGrammarLab';
 import { useProgress } from '../store/ProgressContext';
 import { cn } from '../lib/utils';
 
-type LabTab = 'memoriter' | 'grammar';
+type LabTab = 'memoriter' | 'grammar' | 'blueprints' | 'games';
 
 export function VisualLabPage() {
   const [tab, setTab] = useState<LabTab>('memoriter');
@@ -18,6 +20,13 @@ export function VisualLabPage() {
     local: { icon: <HardDrive size={13} />, label: 'Saved on device', tone: 'text-muted bg-surface border-line' },
   }[syncStatus];
 
+  const tabs: { id: LabTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'memoriter', label: 'Memoriter Coach', icon: <Brain size={16} /> },
+    { id: 'grammar', label: 'Visual Grammar Lab', icon: <Layers size={16} /> },
+    { id: 'blueprints', label: 'Paragraph Blueprints', icon: <BookMarked size={16} /> },
+    { id: 'games', label: 'Speed & Match Games', icon: <Zap size={16} /> },
+  ];
+
   return (
     <div className="space-y-6">
       <section className="card p-5 sm:p-7">
@@ -26,7 +35,7 @@ export function VisualLabPage() {
             <p className="eyebrow">Visual Lab · Study fast, score high</p>
             <h1 className="mt-1 font-display text-3xl font-bold text-ink">Interactive Recall & Grammar Studio</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-              Learn guaranteed-mark poems with progressive word recall and audio, and lock in SSLC grammar rules with color-coded interactive diagrams.
+              Learn guaranteed-mark poems, visual grammar rules, 5-anchor paragraph blueprints, and rapid-fire recall games — all synced automatically with your progress.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -39,34 +48,28 @@ export function VisualLabPage() {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setTab('memoriter')}
-            className={cn(
-              'btn border',
-              tab === 'memoriter'
-                ? 'border-ink bg-ink text-surface-2'
-                : 'border-line bg-surface-2 text-body hover:border-accent hover:text-ink',
-            )}
-          >
-            <Brain size={16} /> Memoriter Poem Coach
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('grammar')}
-            className={cn(
-              'btn border',
-              tab === 'grammar'
-                ? 'border-ink bg-ink text-surface-2'
-                : 'border-line bg-surface-2 text-body hover:border-accent hover:text-ink',
-            )}
-          >
-            <Layers size={16} /> Visual Grammar Lab
-          </button>
+          {tabs.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id)}
+              className={cn(
+                'btn border',
+                tab === item.id
+                  ? 'border-ink bg-ink text-surface-2'
+                  : 'border-line bg-surface-2 text-body hover:border-accent hover:text-ink',
+              )}
+            >
+              {item.icon} {item.label}
+            </button>
+          ))}
         </div>
       </section>
 
-      {tab === 'memoriter' ? <MemoriterCoach /> : <VisualGrammarLab />}
+      {tab === 'memoriter' && <MemoriterCoach />}
+      {tab === 'grammar' && <VisualGrammarLab />}
+      {tab === 'blueprints' && <ParagraphBlueprints />}
+      {tab === 'games' && <QuickRecallGames />}
     </div>
   );
 }
