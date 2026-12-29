@@ -89,12 +89,12 @@ Deploy the two packages as two separate Vercel projects from this repository:
 | Setting | Frontend project | Backend project |
 | --- | --- | --- |
 | Root Directory | `frontend` | `backend` |
-| Framework Preset | Vite | Other |
+| Framework Preset | Vite | FastAPI (auto-detected) |
 | Build Command | `npm run build` | leave default (Vercel installs `requirements.txt`) |
 | Output Directory | `dist` | leave default |
 
 - **Frontend** includes `frontend/vercel.json` so client-side routes fall back to `index.html`.
-- **Backend** exports the FastAPI app through `backend/api/index.py` and routes all requests to it via `backend/vercel.json`. Vercel detects `requirements.txt` and installs the Python dependencies automatically.
+- **Backend** is deployed through Vercel's FastAPI preset: Vercel loads the `app` instance from `backend/app/main.py`, installs `requirements.txt`, and uses the Python version in `backend/.python-version`. No `vercel.json`, `api/` function, or build command is needed. If an existing Vercel project shows 500 errors, make sure its Root Directory is `backend` and its Framework Preset is **FastAPI**, then redeploy.
 - Set these Backend environment variables in Vercel:
   - `CLIENT_ORIGIN` — comma-separated frontend origins (for example `https://your-frontend.vercel.app`)
   - `DATABASE_URL` — Neon PostgreSQL connection string (optional until DB-backed content is enabled)
