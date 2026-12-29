@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   BookMarked,
   Brain,
@@ -10,23 +10,45 @@ import {
   HardDrive,
   Headphones,
   Layers,
+  Loader2,
   RefreshCw,
   Sparkles,
   TrendingUp,
   Zap,
 } from 'lucide-react';
-import { CramSheetView } from '../components/visual-lab/CramSheetView';
-import { HardQueueStudio } from '../components/visual-lab/HardQueueStudio';
-import { MemoriterCoach } from '../components/visual-lab/MemoriterCoach';
-import { ParagraphBlueprints } from '../components/visual-lab/ParagraphBlueprints';
-import { PoemAppreciationLab } from '../components/visual-lab/PoemAppreciationLab';
-import { QuickRecallGames } from '../components/visual-lab/QuickRecallGames';
-import { ScoreBoosterChart } from '../components/visual-lab/ScoreBoosterChart';
-import { TravelAudioPlayer } from '../components/visual-lab/TravelAudioPlayer';
-import { VisualGrammarLab } from '../components/visual-lab/VisualGrammarLab';
-import { WritingFrameStudio } from '../components/visual-lab/WritingFrameStudio';
 import { useProgress } from '../store/ProgressContext';
 import { cn } from '../lib/utils';
+
+const CramSheetView = lazy(() =>
+  import('../components/visual-lab/CramSheetView').then((m) => ({ default: m.CramSheetView })),
+);
+const HardQueueStudio = lazy(() =>
+  import('../components/visual-lab/HardQueueStudio').then((m) => ({ default: m.HardQueueStudio })),
+);
+const MemoriterCoach = lazy(() =>
+  import('../components/visual-lab/MemoriterCoach').then((m) => ({ default: m.MemoriterCoach })),
+);
+const ParagraphBlueprints = lazy(() =>
+  import('../components/visual-lab/ParagraphBlueprints').then((m) => ({ default: m.ParagraphBlueprints })),
+);
+const PoemAppreciationLab = lazy(() =>
+  import('../components/visual-lab/PoemAppreciationLab').then((m) => ({ default: m.PoemAppreciationLab })),
+);
+const QuickRecallGames = lazy(() =>
+  import('../components/visual-lab/QuickRecallGames').then((m) => ({ default: m.QuickRecallGames })),
+);
+const ScoreBoosterChart = lazy(() =>
+  import('../components/visual-lab/ScoreBoosterChart').then((m) => ({ default: m.ScoreBoosterChart })),
+);
+const TravelAudioPlayer = lazy(() =>
+  import('../components/visual-lab/TravelAudioPlayer').then((m) => ({ default: m.TravelAudioPlayer })),
+);
+const VisualGrammarLab = lazy(() =>
+  import('../components/visual-lab/VisualGrammarLab').then((m) => ({ default: m.VisualGrammarLab })),
+);
+const WritingFrameStudio = lazy(() =>
+  import('../components/visual-lab/WritingFrameStudio').then((m) => ({ default: m.WritingFrameStudio })),
+);
 
 type LabTab =
   | 'memoriter'
@@ -39,6 +61,14 @@ type LabTab =
   | 'hard'
   | 'roi'
   | 'cram';
+
+function TabLoading() {
+  return (
+    <div className="card-white flex items-center justify-center gap-2 py-14 text-xs font-medium text-muted">
+      <Loader2 size={15} className="animate-spin text-accent-strong" /> Loading studio…
+    </div>
+  );
+}
 
 export function VisualLabPage() {
   const [tab, setTab] = useState<LabTab>('memoriter');
@@ -113,16 +143,18 @@ export function VisualLabPage() {
         </div>
       </section>
 
-      {tab === 'memoriter' && <MemoriterCoach />}
-      {tab === 'poemlab' && <PoemAppreciationLab />}
-      {tab === 'grammar' && <VisualGrammarLab />}
-      {tab === 'blueprints' && <ParagraphBlueprints />}
-      {tab === 'games' && <QuickRecallGames />}
-      {tab === 'audio' && <TravelAudioPlayer />}
-      {tab === 'writing' && <WritingFrameStudio />}
-      {tab === 'hard' && <HardQueueStudio onJump={(next) => setTab(next)} />}
-      {tab === 'roi' && <ScoreBoosterChart onJump={(next) => setTab(next)} />}
-      {tab === 'cram' && <CramSheetView />}
+      <Suspense fallback={<TabLoading />}>
+        {tab === 'memoriter' && <MemoriterCoach />}
+        {tab === 'poemlab' && <PoemAppreciationLab />}
+        {tab === 'grammar' && <VisualGrammarLab />}
+        {tab === 'blueprints' && <ParagraphBlueprints />}
+        {tab === 'games' && <QuickRecallGames />}
+        {tab === 'audio' && <TravelAudioPlayer />}
+        {tab === 'writing' && <WritingFrameStudio />}
+        {tab === 'hard' && <HardQueueStudio onJump={(next) => setTab(next)} />}
+        {tab === 'roi' && <ScoreBoosterChart onJump={(next) => setTab(next)} />}
+        {tab === 'cram' && <CramSheetView />}
+      </Suspense>
     </div>
   );
 }
