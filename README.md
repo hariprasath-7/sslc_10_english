@@ -4,7 +4,7 @@ A free exam-preparation app for Tamil Nadu State Board Class 10 English (SSLC 20
 
 ```text
 frontend/   standalone React + Vite app
-backend/    standalone Node + TypeScript API (Express + PostgreSQL schema)
+backend/    standalone Python FastAPI API (PostgreSQL schema included)
 Logo/       source logo assets
 PYQ/        previous-year question paper PDFs (scanned)
 Study_Material/  TN Class 10 English textbook PDF
@@ -50,33 +50,29 @@ Open `http://localhost:5173`. The Vite dev server proxies `/api` to `http://loca
 
 ## Backend
 
-The backend is an independent Express + TypeScript API that can run with or without a database. PostgreSQL support is wired through `pg` and a ready schema is in `backend/db/schema.sql`.
+The backend is an independent **FastAPI** (Python) API that can run with or without a database. PostgreSQL support is wired through `psycopg` and a ready schema is in `backend/db/schema.sql`.
 
 ### Run
 
 ```bash
 cd backend
-npm install
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
 cp .env.example .env
-npm run dev
+python -m uvicorn app.main:app --reload --port 4000
 ```
 
-The API starts on `http://localhost:4000`.
+The API starts on `http://localhost:4000`. Interactive API docs are at `http://localhost:4000/docs`.
 
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /api/health` | Service and database status |
 | `GET /api/meta` | App metadata and exam blueprint |
 | `GET /api/units` | Unit catalogue |
-| `GET /api/units/:id` | One unit |
+| `GET /api/units/{unit_id}` | One unit |
 | `POST /api/auth/google` | Verify a Google ID token (requires `GOOGLE_CLIENT_ID`) |
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the API with watch mode (`tsx`) |
-| `npm run build` | Compile TypeScript to `dist/` |
-| `npm run start` | Run the compiled API |
-| `npm run typecheck` | Run TypeScript checks |
 
 ### Database (optional for now)
 
@@ -94,11 +90,11 @@ Deploy the two packages as two separate Vercel projects from this repository:
 | --- | --- | --- |
 | Root Directory | `frontend` | `backend` |
 | Framework Preset | Vite | Other |
-| Build Command | `npm run build` | `npm run build` |
+| Build Command | `npm run build` | leave default (Vercel installs `requirements.txt`) |
 | Output Directory | `dist` | leave default |
 
 - **Frontend** includes `frontend/vercel.json` so client-side routes fall back to `index.html`.
-- **Backend** exports the Express app through `backend/api/index.ts` and routes all requests to it via `backend/vercel.json`.
+- **Backend** exports the FastAPI app through `backend/api/index.py` and routes all requests to it via `backend/vercel.json`. Vercel detects `requirements.txt` and installs the Python dependencies automatically.
 - Set these Backend environment variables in Vercel:
   - `CLIENT_ORIGIN` — comma-separated frontend origins (for example `https://your-frontend.vercel.app`)
   - `DATABASE_URL` — Neon PostgreSQL connection string (optional until DB-backed content is enabled)
