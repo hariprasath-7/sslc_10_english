@@ -292,9 +292,10 @@ class AuthEndpointTests(unittest.TestCase):
         with patch.object(main, "settings", fake_settings), patch.object(
             auth, "settings", fake_settings
         ):
-            me = main.auth_me(
+            authed_user = main.require_authenticated_user(
                 HTTPAuthorizationCredentials(scheme="Bearer", credentials=result["token"])
             )
+            me = main.auth_me(user=authed_user)
         self.assertEqual(me["user"]["id"], "uuid-99")
         self.assertEqual(me["user"]["email"], "student@example.com")
 
@@ -353,6 +354,114 @@ class AuthEndpointTests(unittest.TestCase):
         pyproject_text = (BACKEND_DIR / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn("google-auth[requests]", req_text)
         self.assertIn("google-auth[requests]", pyproject_text)
+
+
+class ProgressEndpointTests(unittest.TestCase):
+    def _auth_user(self, uid="11111111-1111-1111-1111-111111111111"):
+        return {
+            "id": uid,
+            "googleId": "g-1",
+            "email": "student@example.com",
+            "name": "Student",
+            "role": "student",
+            "authProvider": "google",
+        }
+
+    def test_require_auth_rejects_missing_token(self):
+        fake_settings = _make_settings()
+        with patch.object(main, "settings", fake_settings):
+            with self.assertRaises(HTTPException) as ctx:
+                main.require_authenticated_user(None)
+        self.assertEqual(ctx.exception.status_code, 401)
+
+    def test_read_and_save_progress_endpoints(self):
+        fake_settings = _make_settings()
+        sample = {
+            "xp": 120,
+            "streak": 4,
+            "lastActiveDate": "2026-12-30",
+            "practice": {"u1-q1": {"correct": True, "at": "2026-12-30T00:00:00Z"}},
+            "bookmarks": ["u1-q1"],
+            "hardIds": ["memoriter-u1"],
+            "masteredIds": ["memoriter-u3"],
+            "readUnits": [1, 3],
+            "examAttempts": [],
+            "lastVisited": None,
+            "updatedAt": "2026-12-30T00:00:00Z",
+        }
+        with patch.object(main, "settings", fake_settings), patch.object(
+            main, "get_user_progress", return_value=sample
+        ):
+            res = main.read_progress(user=self._auth_user())
+        self.assertEqual(res["progress"]["xp"], 120)
+        self.assertEqual(res["progress"]["hardIds"], ["memoriter-u1"])
+
+        payload = main.ProgressPayload(
+            xp=120,
+            streak=4,
+            lastActiveDate="2026-12-30",
+            hardIds=["memoriter-u1"],
+            masteredIds=["memoriter-u3"],
+            readUnits=[1, 3],
+        )
+        with patch.object(main, "settings", fake_settings), patch.object(
+            main, "upsert_user_progress", return_value=sample
+        ) as mock_save:
+            res = main.save_progress(payload, user=self._auth_user())
+        self.assertEqual(res["progress"]["masteredIds"], ["memoriter-u3"])
+        mock_save.assert_called_once()
+
+    def test_progress_returns_503_when_db_unconfigured_or_down(self):
+        with patch.object(main, "settings", _make_settings(database_url=None)):
+            with self.assertRaises(HTTPException) as ctx:
+                main.read_progress(user=self._auth_user())
+        self.assertEqual(ctx.exception.status_code, 503)
+
+        with patch.object(main, "settings", _make_settings()), patch.object(
+            main, "get_user_progress", side_effect=db.DatabaseUnavailableError("down")
+        ):
+            with self.assertRaises(HTTPException) as ctx:
+                main.read_progress(user=self._auth_user())
+        self.assertEqual(ctx.exception.status_code, 503)
+
+    def test_save_exam_attempt_ownership_and_success(self):
+        fake_settings = _make_settings()
+        payload = main.ExamAttemptPayload(
+            id="attempt-123",
+            examId="model-1",
+            examTitle="Model Paper 1",
+            startedAt="2026-12-30T00:00:00Z",
+            submittedAt="2026-12-30T01:00:00Z",
+            autoScore=12,
+            selfScore=30,
+            totalScore=42,
+            maxScore=100,
+        )
+        with patch.object(main, "settings", fake_settings), patch.object(
+            main, "upsert_exam_attempt", side_effect=db.AttemptOwnershipError("forbidden")
+        ):
+            with self.assertRaises(HTTPException) as ctx:
+                main.save_exam_attempt(payload, user=self._auth_user())
+        self.assertEqual(ctx.exception.status_code, 403)
+
+        with patch.object(main, "settings", fake_settings), patch.object(
+            main, "upsert_exam_attempt", return_value=payload.model_dump()
+        ):
+            res = main.save_exam_attempt(payload, user=self._auth_user())
+        self.assertEqual(res["attempt"]["id"], "attempt-123")
+
+    def test_schema_sql_includes_progress_and_attempt_columns(self):
+        joined = "\n".join(migrations.load_schema_statements()).lower()
+        for snippet in (
+            "hard_ids",
+            "mastered_ids",
+            "last_visited",
+            "client_attempt_id",
+            "exam_slug",
+            "exam_title",
+            "exam_attempts_client_id_idx",
+        ):
+            self.assertIn(snippet, joined)
 
 
 if __name__ == "__main__":

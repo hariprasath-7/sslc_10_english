@@ -73,3 +73,57 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
 
   return data as T;
 }
+
+export interface RemoteProgressPayload {
+  xp: number;
+  streak: number;
+  lastActiveDate: string | null;
+  practice: Record<string, { correct: boolean; at: string }>;
+  bookmarks: string[];
+  hardIds: string[];
+  masteredIds: string[];
+  readUnits: number[];
+  examAttempts: Array<{
+    id: string;
+    examId: string;
+    examTitle: string;
+    startedAt: string;
+    submittedAt: string;
+    autoScore: number;
+    selfScore: number;
+    totalScore: number;
+    maxScore: number;
+    answers: Array<{ questionId: string; response: string; selfCorrect?: boolean }>;
+  }>;
+  lastVisited?: { label: string; path: string; at: string } | null;
+  updatedAt?: string | null;
+}
+
+function bearerHeaders(token: string): HeadersInit {
+  return { Authorization: `Bearer ${token}` };
+}
+
+export function fetchRemoteProgress(token: string) {
+  return apiFetch<{ progress: RemoteProgressPayload }>('/api/progress', {
+    headers: bearerHeaders(token),
+  });
+}
+
+export function saveRemoteProgress(token: string, progress: Omit<RemoteProgressPayload, 'examAttempts' | 'updatedAt'>) {
+  return apiFetch<{ progress: RemoteProgressPayload }>('/api/progress', {
+    method: 'PUT',
+    headers: bearerHeaders(token),
+    body: JSON.stringify(progress),
+  });
+}
+
+export function saveRemoteExamAttempt(
+  token: string,
+  attempt: RemoteProgressPayload['examAttempts'][number],
+) {
+  return apiFetch<{ attempt: RemoteProgressPayload['examAttempts'][number] }>('/api/exam-attempts', {
+    method: 'POST',
+    headers: bearerHeaders(token),
+    body: JSON.stringify(attempt),
+  });
+}

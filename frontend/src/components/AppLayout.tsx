@@ -45,6 +45,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Learn',
     items: [
       { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={17} /> },
+      { to: '/visual-lab', label: 'Visual Lab', icon: <Sparkles size={17} /> },
       { to: '/units', label: 'All Units', icon: <BookOpen size={17} /> },
       { to: '/practice/prose', label: 'Prose Q&A', icon: <FileText size={17} /> },
       { to: '/practice/poem', label: 'Poem Q&A', icon: <Sparkles size={17} /> },
@@ -81,6 +82,7 @@ const NAV_GROUPS: NavGroup[] = [
 ];
 
 const SEARCH_HUBS = [
+  { label: 'Visual Lab', path: '/visual-lab' },
   { label: 'Synonyms', path: '/practice/synonyms' },
   { label: 'Antonyms', path: '/practice/antonyms' },
   { label: 'One-Marks', path: '/practice/one-marks' },

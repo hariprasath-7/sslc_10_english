@@ -78,8 +78,11 @@ create table if not exists exam_questions (
 
 create table if not exists exam_attempts (
   id uuid primary key default gen_random_uuid(),
+  client_attempt_id text,
   user_id uuid references users(id) on delete cascade,
-  exam_id uuid not null references exam_papers(id) on delete cascade,
+  exam_id uuid references exam_papers(id) on delete cascade,
+  exam_slug text not null default '',
+  exam_title text not null default '',
   started_at timestamptz not null default now(),
   submitted_at timestamptz,
   auto_score integer not null default 0,
@@ -88,6 +91,12 @@ create table if not exists exam_attempts (
   max_score integer not null default 100,
   answers jsonb not null default '[]'::jsonb
 );
+
+alter table exam_attempts alter column exam_id drop not null;
+alter table exam_attempts add column if not exists client_attempt_id text;
+alter table exam_attempts add column if not exists exam_slug text not null default '';
+alter table exam_attempts add column if not exists exam_title text not null default '';
+create unique index if not exists exam_attempts_client_id_idx on exam_attempts (client_attempt_id) where client_attempt_id is not null;
 
 create index if not exists exam_attempts_user_idx on exam_attempts (user_id, submitted_at desc);
 
@@ -98,6 +107,13 @@ create table if not exists user_progress (
   last_active_date date,
   read_units integer[] not null default '{}',
   bookmarks text[] not null default '{}',
+  hard_ids text[] not null default '{}',
+  mastered_ids text[] not null default '{}',
   practice jsonb not null default '{}'::jsonb,
+  last_visited jsonb,
   updated_at timestamptz not null default now()
 );
+
+alter table user_progress add column if not exists hard_ids text[] not null default '{}';
+alter table user_progress add column if not exists mastered_ids text[] not null default '{}';
+alter table user_progress add column if not exists last_visited jsonb;

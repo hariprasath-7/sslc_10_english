@@ -154,6 +154,8 @@ export interface ProgressState {
   lastActiveDate: string | null;
   practice: Record<string, PracticeResult>;
   bookmarks: string[];
+  hardIds: string[];
+  masteredIds: string[];
   readUnits: number[];
   examAttempts: ExamAttempt[];
   lastVisited?: { label: string; path: string; at: string };

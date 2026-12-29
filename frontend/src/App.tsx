@@ -13,6 +13,7 @@ import { ProgressPage } from './pages/ProgressPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
+import { VisualLabPage } from './pages/VisualLabPage';
 
 function ProtectedRoute() {
   const { user } = useAuth();
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/units" element={<UnitsPage />} />
           <Route path="/units/:unitId" element={<UnitDetailPage />} />
+          <Route path="/visual-lab" element={<VisualLabPage />} />
           <Route path="/practice/:hub" element={<PracticeHubPage />} />
           <Route path="/exam" element={<ExamPage />} />
           <Route path="/exam/result/:attemptId" element={<ExamResultPage />} />
