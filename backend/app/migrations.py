@@ -1,9 +1,13 @@
+import logging
 from pathlib import Path
 from threading import Lock
 
 from app.config import settings
 
+logger = logging.getLogger(__name__)
+
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / "db" / "schema.sql"
+MIGRATION_CONNECT_TIMEOUT = 10
 
 _schema_lock = Lock()
 _schema_ready = False
@@ -31,21 +35,26 @@ def ensure_schema() -> bool:
 
         import psycopg
 
-        with psycopg.connect(
-            settings.migration_database_url,
-            connect_timeout=8,
-            autocommit=True,
-            prepare_threshold=None,
-        ) as connection:
-            with connection.cursor() as cursor:
-                for statement in load_schema_statements():
-                    cursor.execute(statement)
+        try:
+            with psycopg.connect(
+                settings.migration_database_url,
+                connect_timeout=MIGRATION_CONNECT_TIMEOUT,
+                autocommit=True,
+                prepare_threshold=None,
+            ) as connection:
+                with connection.cursor() as cursor:
+                    for statement in load_schema_statements():
+                        cursor.execute(statement)
+        except Exception as exc:
+            logger.error("Failed to apply database schema (%s): %s", type(exc).__name__, exc)
+            raise
 
         _schema_ready = True
         return True
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     if ensure_schema():
         print(f"Neon/PostgreSQL schema applied via {settings.database_provider}.")
     else:

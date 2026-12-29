@@ -92,7 +92,7 @@ The app uses **Google Identity Services** on the frontend and verifies the Googl
    ```
 6. For the deployed frontend, production builds default to `https://sslc-10-english-wwhw.vercel.app` as the API base. Set `VITE_API_URL` only to override it. `VITE_GOOGLE_CLIENT_ID` must be set in the Vercel frontend project and the app must be redeployed after changing it.
 
-If `VITE_GOOGLE_CLIENT_ID` is not set, the login page falls back to local demo/guest mode. If `DATABASE_URL` is configured, verified Google users are upserted into the `users` table; otherwise the session uses the Google identity directly.
+If `VITE_GOOGLE_CLIENT_ID` is not set, the login page falls back to local demo/guest mode. If `DATABASE_URL` is configured, verified Google users are upserted into the `users` table (returning `503` if Neon is unreachable or `409` if the email is already linked to a different Google account); if no database URL is configured, the session uses the Google identity directly.
 
 | Auth endpoint | Purpose |
 | --- | --- |

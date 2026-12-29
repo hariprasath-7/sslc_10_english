@@ -105,7 +105,7 @@ export function AdminPage() {
               </div>
             </div>
             <p className="mt-3 text-sm leading-6 text-muted">
-              The next build phase will connect a Neon PostgreSQL database and a Node/TypeScript API on Vercel. The admin studio will then support Google-authenticated editors, a review queue, PDF import jobs, versioned publishing and per-question reporting. Until then, all content here is curated seed data and every attempt is stored locally in the browser.
+              The next build phase will connect a Neon PostgreSQL database and a FastAPI (Python) API on Vercel. The admin studio will then support Google-authenticated editors, a review queue, PDF import jobs, versioned publishing and per-question reporting. Until then, all content here is curated seed data and every attempt is stored locally in the browser.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Badge>Google OAuth · planned</Badge>

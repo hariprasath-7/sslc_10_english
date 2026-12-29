@@ -9,7 +9,12 @@ from pydantic import BaseModel, Field
 from app.auth import create_session_token, decode_session_token
 from app.catalog import EXAM_BLUEPRINT, UNITS
 from app.config import settings
-from app.db import database_status, upsert_google_user
+from app.db import (
+    DatabaseUnavailableError,
+    EmailConflictError,
+    database_status,
+    upsert_google_user,
+)
 
 app = FastAPI(
     title="Magizh English API",
@@ -114,7 +119,16 @@ def google_auth(payload: GoogleAuthRequest) -> dict:
     name = info.get("name") or email.split("@")[0] or "SSLC Student"
     picture = info.get("picture")
 
-    stored = upsert_google_user(google_id, email, name, picture)
+    try:
+        stored = upsert_google_user(google_id, email, name, picture)
+    except EmailConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except DatabaseUnavailableError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Database is temporarily unavailable. Please try again.",
+        ) from exc
+
     if stored:
         user = {
             "id": str(stored["id"]),
