@@ -74,6 +74,17 @@ The API starts on `http://localhost:4000`. Interactive API docs are at `http://l
 | `GET /api/units/{unit_id}` | One unit |
 | `POST /api/auth/google` | Verify a Google ID token (requires `GOOGLE_CLIENT_ID`) |
 
+### CORS
+
+The backend allows these origins by default:
+
+- `http://localhost:5173` and `http://127.0.0.1:5173` (Vite dev)
+- `http://localhost:4173` (Vite preview)
+- `https://sslc-10-english.vercel.app` (production frontend)
+- Preview URLs matching `https://sslc-10-english*-hariprasath-7s-projects.vercel.app`
+
+Add extra comma-separated origins with `CLIENT_ORIGIN`, or override the preview-origin pattern with `CLIENT_ORIGIN_REGEX`.
+
 ### Database (optional for now)
 
 Set `DATABASE_URL` in `backend/.env` and apply the schema:
