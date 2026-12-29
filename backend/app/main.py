@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timezone
 
 import jwt
@@ -15,6 +16,8 @@ from app.db import (
     database_status,
     upsert_google_user,
 )
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Magizh English API",
@@ -97,16 +100,41 @@ def google_auth(payload: GoogleAuthRequest) -> dict:
         raise HTTPException(status_code=503, detail="Session signing is not configured on the server")
 
     try:
+        from google.auth import exceptions as google_exceptions
         from google.auth.transport import requests as google_requests
         from google.oauth2 import id_token
+    except ImportError as exc:
+        logger.error("Google auth transport dependencies are missing (%s): %s", type(exc).__name__, exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Google Sign-In is temporarily unavailable. Please try again.",
+        ) from exc
 
+    try:
         info = id_token.verify_oauth2_token(
             payload.idToken,
             google_requests.Request(),
             settings.google_client_id,
+            clock_skew_in_seconds=10,
         )
+    except ValueError as exc:
+        logger.warning("Google ID token rejected (%s): %s", type(exc).__name__, exc)
+        raise HTTPException(
+            status_code=401,
+            detail="We couldn't verify your Google sign-in. Please try again.",
+        ) from exc
+    except google_exceptions.TransportError as exc:
+        logger.error("Google cert transport failed (%s): %s", type(exc).__name__, exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Google Sign-In is temporarily unavailable. Please try again.",
+        ) from exc
     except Exception as exc:
-        raise HTTPException(status_code=401, detail="Google account could not be verified") from exc
+        logger.error("Unexpected Google token verification error (%s): %s", type(exc).__name__, exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Google Sign-In is temporarily unavailable. Please try again.",
+        ) from exc
 
     if not info.get("email") or info.get("email_verified") is False:
         raise HTTPException(status_code=401, detail="Google account email could not be verified")

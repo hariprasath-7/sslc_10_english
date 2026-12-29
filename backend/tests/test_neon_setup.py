@@ -304,10 +304,55 @@ class AuthEndpointTests(unittest.TestCase):
             auth, "settings", fake_settings
         ), patch(
             "google.oauth2.id_token.verify_oauth2_token", return_value=self._google_payload()
-        ), patch.object(main, "upsert_google_user", return_value=None):
+        ) as mock_verify, patch.object(main, "upsert_google_user", return_value=None):
             result = main.google_auth(main.GoogleAuthRequest(idToken="x" * 20))
 
         self.assertEqual(result["user"]["id"], "google:google-sub-123")
+        self.assertEqual(mock_verify.call_args.kwargs.get("clock_skew_in_seconds"), 10)
+
+    def test_google_auth_returns_401_on_invalid_token(self):
+        fake_settings = _make_settings()
+        with patch.object(main, "settings", fake_settings), patch(
+            "google.oauth2.id_token.verify_oauth2_token", side_effect=ValueError("Wrong recipient")
+        ):
+            with self.assertLogs(main.logger, level="WARNING"):
+                with self.assertRaises(HTTPException) as ctx:
+                    main.google_auth(main.GoogleAuthRequest(idToken="x" * 20))
+        self.assertEqual(ctx.exception.status_code, 401)
+
+    def test_google_auth_returns_503_on_transport_error(self):
+        from google.auth import exceptions as google_exceptions
+
+        fake_settings = _make_settings()
+        with patch.object(main, "settings", fake_settings), patch(
+            "google.oauth2.id_token.verify_oauth2_token",
+            side_effect=google_exceptions.TransportError("certs unreachable"),
+        ):
+            with self.assertLogs(main.logger, level="ERROR"):
+                with self.assertRaises(HTTPException) as ctx:
+                    main.google_auth(main.GoogleAuthRequest(idToken="x" * 20))
+        self.assertEqual(ctx.exception.status_code, 503)
+
+    def test_google_auth_returns_503_on_missing_requests_import(self):
+        fake_settings = _make_settings()
+        real_import = __import__
+
+        def fake_import(name, *args, **kwargs):
+            if name == "google.auth.transport":
+                raise ImportError("No module named 'requests'")
+            return real_import(name, *args, **kwargs)
+
+        with patch.object(main, "settings", fake_settings), patch("builtins.__import__", side_effect=fake_import):
+            with self.assertLogs(main.logger, level="ERROR"):
+                with self.assertRaises(HTTPException) as ctx:
+                    main.google_auth(main.GoogleAuthRequest(idToken="x" * 20))
+        self.assertEqual(ctx.exception.status_code, 503)
+
+    def test_packaging_declares_google_auth_requests_extra(self):
+        req_text = (BACKEND_DIR / "requirements.txt").read_text(encoding="utf-8")
+        pyproject_text = (BACKEND_DIR / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn("google-auth[requests]", req_text)
+        self.assertIn("google-auth[requests]", pyproject_text)
 
 
 if __name__ == "__main__":
