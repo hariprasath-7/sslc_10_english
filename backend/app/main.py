@@ -44,6 +44,7 @@ def health() -> dict:
         "status": "ok",
         "service": "magizh-sslc-english-api",
         "database": database_status(),
+        "databaseProvider": settings.database_provider,
         "auth": {
             "googleConfigured": bool(settings.google_client_id),
             "jwtConfigured": bool(settings.jwt_secret),

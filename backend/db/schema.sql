@@ -1,7 +1,5 @@
--- Magizh English — initial PostgreSQL schema (Neon compatible)
--- Run with: psql "$DATABASE_URL" -f db/schema.sql
-
-create extension if not exists "pgcrypto";
+-- Magizh English — initial PostgreSQL schema (Supabase / Vercel Postgres compatible)
+-- Apply automatically on first DB use, or run from backend/: python -m app.migrations
 
 create table if not exists users (
   id uuid primary key default gen_random_uuid(),
@@ -103,3 +101,14 @@ create table if not exists user_progress (
   practice jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
+
+-- Backend accesses PostgreSQL directly as the table owner; enabling RLS keeps
+-- Supabase's public REST API from exposing these tables with the anon key.
+alter table users enable row level security;
+alter table units enable row level security;
+alter table unit_sections enable row level security;
+alter table questions enable row level security;
+alter table exam_papers enable row level security;
+alter table exam_questions enable row level security;
+alter table exam_attempts enable row level security;
+alter table user_progress enable row level security;

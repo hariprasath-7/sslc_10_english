@@ -1,4 +1,15 @@
 from app.config import settings
+from app.migrations import ensure_schema
+
+
+def _connect():
+    import psycopg
+
+    return psycopg.connect(
+        settings.database_url,
+        connect_timeout=5,
+        prepare_threshold=None,
+    )
 
 
 def database_status() -> str:
@@ -6,9 +17,7 @@ def database_status() -> str:
         return "not-configured"
 
     try:
-        import psycopg
-
-        with psycopg.connect(settings.database_url, connect_timeout=3) as connection:
+        with _connect() as connection:
             with connection.cursor() as cursor:
                 cursor.execute("select 1")
                 cursor.fetchone()
@@ -23,7 +32,7 @@ def upsert_google_user(
     name: str,
     picture: str | None,
 ) -> dict | None:
-    """Persist a Google user when DATABASE_URL is configured.
+    """Persist a Google user in Supabase Postgres when configured.
 
     Returns the stored user row, or None when no database is configured or the
     database is unavailable (auth still works with a token-only identity).
@@ -32,14 +41,18 @@ def upsert_google_user(
         return None
 
     try:
-        import psycopg
+        ensure_schema()
+
         from psycopg.rows import dict_row
 
-        with psycopg.connect(
-            settings.database_url,
-            connect_timeout=5,
-            row_factory=dict_row,
-        ) as connection:
+        import psycopg
+
+        connect_kwargs = {
+            "connect_timeout": 5,
+            "row_factory": dict_row,
+            "prepare_threshold": None,
+        }
+        with psycopg.connect(settings.database_url, **connect_kwargs) as connection:
             with connection.cursor() as cursor:
                 cursor.execute(
                     """
