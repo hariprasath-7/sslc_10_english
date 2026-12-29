@@ -82,6 +82,37 @@ export const STUDY_ANTONYMS: StudyWord[] = [
   { word: 'obedient', meaning: 'disobedient', unit: 6 },
   { word: 'wise', meaning: 'foolish', unit: 4 },
   { word: 'ancient', meaning: 'modern', unit: 4 },
+  { word: 'ascend', meaning: 'descend', unit: 1 },
+  { word: 'soar', meaning: 'fall', unit: 1 },
+  { word: 'bold', meaning: 'timid', unit: 1 },
+  { word: 'broad', meaning: 'narrow', unit: 1 },
+  { word: 'calm', meaning: 'agitated', unit: 1 },
+  { word: 'despair', meaning: 'hope', unit: 1 },
+  { word: 'eager', meaning: 'reluctant', unit: 1 },
+  { word: 'cheerful', meaning: 'gloomy', unit: 2 },
+  { word: 'content', meaning: 'dissatisfied', unit: 2 },
+  { word: 'noisy', meaning: 'quiet', unit: 2 },
+  { word: 'overwrought', meaning: 'calm', unit: 2 },
+  { word: 'ascertain', meaning: 'doubt', unit: 2 },
+  { word: 'indigenous', meaning: 'foreign', unit: 3 },
+  { word: 'bravery', meaning: 'cowardice', unit: 3 },
+  { word: 'strength', meaning: 'weakness', unit: 3 },
+  { word: 'victory', meaning: 'defeat', unit: 3 },
+  { word: 'optimistic', meaning: 'pessimistic', unit: 3 },
+  { word: 'honest', meaning: 'dishonest', unit: 4 },
+  { word: 'cruel', meaning: 'kind', unit: 4 },
+  { word: 'generous', meaning: 'selfish', unit: 4 },
+  { word: 'bifurcate', meaning: 'merge', unit: 4 },
+  { word: 'prosper', meaning: 'fail', unit: 4 },
+  { word: 'accessible', meaning: 'inaccessible', unit: 5 },
+  { word: 'modern', meaning: 'primitive', unit: 5 },
+  { word: 'accurate', meaning: 'inaccurate', unit: 5 },
+  { word: 'betray', meaning: 'support', unit: 6 },
+  { word: 'condemn', meaning: 'praise', unit: 6 },
+  { word: 'freedom', meaning: 'slavery', unit: 6 },
+  { word: 'unite', meaning: 'divide', unit: 6 },
+  { word: 'guilty', meaning: 'innocent', unit: 7 },
+  { word: 'evident', meaning: 'hidden', unit: 7 },
 ];
 
 export const ONE_MARKS: McqItem[] = [
@@ -110,6 +141,61 @@ export const ONE_MARKS: McqItem[] = [
   { id: 'om-23', unit: 7, prompt: 'What is strange about the tree beside the house on Elm Street?', options: ['It is very tall', 'It never grows leaves', 'It bears red flowers', 'It is cut down'], answer: 1, explanation: 'The tree never grows leaves in any season.' },
   { id: 'om-24', unit: 7, prompt: 'What does the iron box in "A Dilemma" contain according to the letter?', options: ['Only old newspapers', 'Precious jewels and dynamite', 'Gold coins and a key', 'A map to a treasure'], answer: 1, explanation: 'The letter claims the box holds rare gems and is rigged with dynamite.' },
   { id: 'om-25', unit: 2, prompt: 'What is the "worst thing" about the Grumble family?', options: ['They are poor', 'They live on Complaining Street', 'Anyone who stays with them too long becomes a grumbler', 'They never speak to anyone'], answer: 2, explanation: 'Long contact with them teaches their ways and makes one a Grumbler.' },
+  { id: 'om-26', prompt: 'Choose the correct plural form of "syllabus".', options: ['syllabuseses', 'syllabi', 'syllabues', 'syllabii'], answer: 1, explanation: 'The Latin plural of "syllabus" is "syllabi".' },
+  { id: 'om-27', prompt: 'Choose the correct plural form of "radius".', options: ['radiuses', 'radii', 'radies', 'radi'], answer: 1, explanation: 'Nouns ending in -us of Latin origin often change to -i (radius → radii).' },
+  { id: 'om-28', prompt: 'Choose the correct plural form of "loaf".', options: ['loafs', 'loaves', 'loave', 'loafes'], answer: 1, explanation: 'Words ending in -f often change to -ves in the plural (loaf → loaves).' },
+  { id: 'om-29', prompt: 'Choose the correct plural form of "phenomenon".', options: ['phenomenons', 'phenomena', 'phenomenes', 'phenomenai'], answer: 1, explanation: 'Greek-origin nouns ending in -on often take -a (phenomenon → phenomena).' },
+  { id: 'om-30', prompt: 'Choose the correct plural form of "analysis".', options: ['analysises', 'analyses', 'analysi', 'analysies'], answer: 1, explanation: 'Nouns ending in -is change to -es in the plural (analysis → analyses).' },
+  { id: 'om-31', prompt: 'Choose the correct plural form of "deer".', options: ['deers', 'deeres', 'deer', 'deerz'], answer: 2, explanation: '"Deer" has the same form in both singular and plural.' },
+  { id: 'om-32', prompt: 'Choose the correct plural form of "passer-by".', options: ['passer-bys', 'passers-by', 'passers-bys', 'passer-bies'], answer: 1, explanation: 'In compound nouns, the main noun takes the plural: passers-by.' },
+  { id: 'om-33', prompt: 'What is the expansion of "ISRO"?', options: ['Indian Space Research Organisation', 'International Space Research Office', 'Indian Science Research Organisation', 'Indian Satellite Relay Office'], answer: 0, explanation: 'ISRO stands for Indian Space Research Organisation.' },
+  { id: 'om-34', prompt: 'What is the expansion of "WHO"?', options: ['World Health Office', 'World Health Organisation', 'World Help Organisation', 'Wide Health Office'], answer: 1, explanation: 'WHO stands for World Health Organisation.' },
+  { id: 'om-35', prompt: 'What is the expansion of "CPU"?', options: ['Central Power Unit', 'Central Processing Unit', 'Control Program Unit', 'Computer Processing Utility'], answer: 1, explanation: 'CPU stands for Central Processing Unit.' },
+  { id: 'om-36', prompt: 'What is the expansion of "RAM"?', options: ['Read Access Memory', 'Random Access Memory', 'Rapid Array Memory', 'Run All Memory'], answer: 1, explanation: 'RAM stands for Random Access Memory.' },
+  { id: 'om-37', prompt: 'What is the expansion of "CCTV"?', options: ['Central Cable Television', 'Closed-Circuit Television', 'Clear Channel Television', 'Compact Circuit Television'], answer: 1, explanation: 'CCTV stands for Closed-Circuit Television.' },
+  { id: 'om-38', prompt: 'What is the expansion of "LCD"?', options: ['Light Crystal Display', 'Liquid Crystal Display', 'Linear Colour Display', 'Low Current Device'], answer: 1, explanation: 'LCD stands for Liquid Crystal Display.' },
+  { id: 'om-39', prompt: 'What is the expansion of "ATM"?', options: ['Automated Teller Machine', 'Automatic Time Machine', 'Any Time Money', 'Active Transfer Mode'], answer: 0, explanation: 'ATM stands for Automated Teller Machine.' },
+  { id: 'om-40', prompt: 'What is the expansion of "MRI"?', options: ['Medical Ray Imaging', 'Magnetic Resonance Imaging', 'Modern Radio Inspection', 'Magnetic Ray Indicator'], answer: 1, explanation: 'MRI stands for Magnetic Resonance Imaging.' },
+  { id: 'om-41', prompt: 'Choose the word that pairs with "sea" to form a compound word.', options: ['food', 'sky', 'run', 'bright'], answer: 0, explanation: '"Seafood" is a valid compound word (noun + noun).' },
+  { id: 'om-42', prompt: 'Choose the word that pairs with "sun" to form a compound word.', options: ['water', 'glasses', 'fast', 'tall'], answer: 1, explanation: '"Sunglasses" is a valid compound word.' },
+  { id: 'om-43', prompt: 'Choose the word that pairs with "foot" to form a compound word.', options: ['note', 'chair', 'wall', 'blue'], answer: 0, explanation: '"Footnote" is a valid compound word.' },
+  { id: 'om-44', prompt: 'Choose the word that pairs with "time" to form a compound word.', options: ['tree', 'table', 'bird', 'cloud'], answer: 1, explanation: '"Timetable" is a valid compound word.' },
+  { id: 'om-45', prompt: 'Choose the correct prefix to make the opposite of "legal".', options: ['in-', 'il-', 'un-', 'dis-'], answer: 1, explanation: 'Words starting with "l" commonly take "il-" → illegal.' },
+  { id: 'om-46', prompt: 'Choose the correct prefix to make the opposite of "regular".', options: ['il-', 'im-', 'ir-', 'un-'], answer: 2, explanation: 'Words starting with "r" take "ir-" → irregular.' },
+  { id: 'om-47', prompt: 'Choose the correct prefix to make the opposite of "polite".', options: ['un-', 'im-', 'in-', 'ir-'], answer: 1, explanation: 'Words starting with "p/m/b" often take "im-" → impolite.' },
+  { id: 'om-48', prompt: 'Choose the correct suffix to form a noun from "comfort".', options: ['-able', '-ment', '-ness', '-tion'], answer: 0, explanation: '"Comfort" + "-able" forms the adjective "comfortable" (frequently tested affix).' },
+  { id: 'om-49', prompt: 'Choose the correct prefix for "honest" to form its antonym.', options: ['un-', 'dis-', 'in-', 'im-'], answer: 1, explanation: '"Dis-" + "honest" = dishonest.' },
+  { id: 'om-50', prompt: 'Choose the correct suffix to form a noun from "happy".', options: ['-ness', '-ly', '-ful', '-ous'], answer: 0, explanation: '"Happy" + "-ness" = happiness.' },
+  { id: 'om-51', prompt: 'What is the clipped form of "refrigerator"?', options: ['refri', 'fridge', 'gerator', 'frig'], answer: 1, explanation: '"Fridge" is the standard clipped form of "refrigerator".' },
+  { id: 'om-52', prompt: 'What is the clipped form of "microphone"?', options: ['micro', 'phone', 'mike', 'mico'], answer: 2, explanation: '"Mike" (or mic) is the clipped form of "microphone".' },
+  { id: 'om-53', prompt: 'What is the clipped form of "laboratory"?', options: ['lab', 'ratory', 'labor', 'labo'], answer: 0, explanation: '"Lab" is the clipped form of "laboratory".' },
+  { id: 'om-54', prompt: 'What is the clipped form of "photograph"?', options: ['graph', 'photo', 'phota', 'graf'], answer: 1, explanation: '"Photo" is the clipped form of "photograph".' },
+  { id: 'om-55', prompt: 'Choose the blended word formed from "smoke" + "fog".', options: ['smog', 'smokog', 'foke', 'smoggy'], answer: 0, explanation: 'Smoke + fog = smog.' },
+  { id: 'om-56', prompt: 'Choose the blended word formed from "breakfast" + "lunch".', options: ['breunch', 'brunch', 'blunch', 'fastch'], answer: 1, explanation: 'Breakfast + lunch = brunch.' },
+  { id: 'om-57', prompt: 'Choose the blended word formed from "motor" + "hotel".', options: ['motel', 'mohol', 'hote', 'moter'], answer: 0, explanation: 'Motor + hotel = motel.' },
+  { id: 'om-58', prompt: 'Choose the blended word formed from "electronic" + "mail".', options: ['elmail', 'email', 'ecmail', 'elma'], answer: 1, explanation: 'Electronic + mail = email.' },
+  { id: 'om-59', prompt: 'What is the British English equivalent of the American word "elevator"?', options: ['lift', 'stairs', 'flat', 'lorry'], answer: 0, explanation: 'American "elevator" = British "lift".' },
+  { id: 'om-60', prompt: 'What is the American English equivalent of the British word "petrol"?', options: ['oil', 'gas', 'diesel', 'fuel'], answer: 1, explanation: 'British "petrol" = American "gas" (gasoline).' },
+  { id: 'om-61', prompt: 'What is the British English equivalent of "apartment"?', options: ['villa', 'flat', 'block', 'floor'], answer: 1, explanation: 'American "apartment" = British "flat".' },
+  { id: 'om-62', prompt: 'What is the American English equivalent of "lorry"?', options: ['bus', 'truck', 'van', 'cab'], answer: 1, explanation: 'British "lorry" = American "truck".' },
+  { id: 'om-63', prompt: 'What is the meaning of the phrasal verb "give up"?', options: ['continue', 'quit / stop trying', 'donate', 'wake up'], answer: 1, explanation: '"Give up" means to stop trying or surrender.' },
+  { id: 'om-64', prompt: 'What is the meaning of the phrasal verb "call off"?', options: ['shout', 'cancel', 'invite', 'begin'], answer: 1, explanation: '"Call off" means to cancel something.' },
+  { id: 'om-65', prompt: 'What is the meaning of the phrasal verb "look after"?', options: ['search for', 'take care of', 'ignore', 'run behind'], answer: 1, explanation: '"Look after" means to take care of someone or something.' },
+  { id: 'om-66', prompt: 'What is the meaning of the phrasal verb "put off"?', options: ['wear', 'postpone', 'extinguish', 'remove'], answer: 1, explanation: '"Put off" means to postpone to a later time.' },
+  { id: 'om-67', prompt: 'What is the meaning of the phrasal verb "run out of"?', options: ['escape from', 'have none left', 'jog fast', 'meet by chance'], answer: 1, explanation: '"Run out of" means to exhaust the supply of something.' },
+  { id: 'om-68', prompt: 'What is the meaning of the idiom "once in a blue moon"?', options: ['every night', 'very rarely', 'always', 'at sunset'], answer: 1, explanation: '"Once in a blue moon" means something happens very rarely.' },
+  { id: 'om-69', prompt: 'What is the meaning of the idiom "a piece of cake"?', options: ['very sweet', 'very easy', 'very expensive', 'very small'], answer: 1, explanation: '"A piece of cake" means an easy task.' },
+  { id: 'om-70', prompt: 'What is the meaning of the idiom "break the ice"?', options: ['start a fight', 'make people feel comfortable and talk', 'finish a race', 'feel very cold'], answer: 1, explanation: '"Break the ice" means to start a friendly conversation.' },
+  { id: 'om-71', prompt: 'What is the meaning of the idiom "on cloud nine"?', options: ['confused', 'extremely happy', 'very angry', 'sleepy'], answer: 1, explanation: '"On cloud nine" means extremely joyful.' },
+  { id: 'om-72', prompt: 'What is the meaning of the foreign phrase "bona fide"?', options: ['fake', 'genuine / in good faith', 'goodbye', 'summary'], answer: 1, explanation: '"Bona fide" (Latin) means genuine or sincere.' },
+  { id: 'om-73', prompt: 'What is the meaning of the foreign phrase "ad hoc"?', options: ['forever', 'for a particular purpose', 'in private', 'by mistake'], answer: 1, explanation: '"Ad hoc" means formed for a specific immediate purpose.' },
+  { id: 'om-74', prompt: 'What is the meaning of "vice versa"?', options: ['never again', 'the other way around', 'by force', 'in short'], answer: 1, explanation: '"Vice versa" means with the main items reversed.' },
+  { id: 'om-75', prompt: 'Choose the correct syllabification of "education".', options: ['ed-u-ca-tion', 'e-du-ca-tion', 'educ-a-tion', 'e-duca-tion'], answer: 1, explanation: '"Education" has 4 syllables: e-du-ca-tion.' },
+  { id: 'om-76', prompt: 'How many syllables are in the word "wonderful"?', options: ['1', '2', '3', '4'], answer: 2, explanation: 'Won-der-ful has 3 syllables.' },
+  { id: 'om-77', prompt: 'Choose the right homophone: She bought a ______ of shoes.', options: ['pear', 'pair', 'pare', 'peer'], answer: 1, explanation: '"Pair" means two matching items.' },
+  { id: 'om-78', prompt: 'Choose the right homophone: Please ______ the bell.', options: ['wring', 'ring', 'rein', 'rain'], answer: 1, explanation: '"Ring" means to make a bell sound.' },
+  { id: 'om-79', prompt: 'Choose the right homophone: He ______ the poem loudly.', options: ['red', 'read', 'reed', 'raid'], answer: 1, explanation: '"Read" (pronounced /red/) is the past tense of read.' },
+  { id: 'om-80', prompt: 'Choose the correct preposition: He is afraid ______ dogs.', options: ['with', 'of', 'from', 'at'], answer: 1, explanation: 'The fixed collocation is "afraid of".' },
 ];
 
 export const GRAMMAR_MCQS: McqItem[] = [
@@ -135,6 +221,34 @@ export const GRAMMAR_MCQS: McqItem[] = [
   { id: 'gr-20', prompt: 'Which of the following is an acronym?', options: ['Dr.', 'Prof.', 'scuba', 'etc.'], answer: 2, explanation: '"Scuba" is an acronym pronounced as a word; the others are abbreviations.' },
   { id: 'gr-21', prompt: 'Identify the non-finite verb: He wants to learn French.', options: ['wants', 'to learn', 'French', 'He'], answer: 1, explanation: '"To learn" is an infinitive, a non-finite verb.' },
   { id: 'gr-22', prompt: 'Choose the correct sentence.', options: ['She is good in Mathematics.', 'She is good at Mathematics.', 'She is good on Mathematics.', 'She is good for Mathematics.'], answer: 1, explanation: 'The correct collocation is "good at".' },
+  { id: 'gr-23', prompt: 'Choose the correct question tag: You like English, ______?', options: ['do you', "don't you", 'aren\'t you', 'did you'], answer: 1, explanation: 'Positive simple present statement with "you" takes the negative tag "don\'t you?".' },
+  { id: 'gr-24', prompt: 'Choose the correct question tag: She doesn\'t play chess, ______?', options: ['does she', "doesn't she", 'is she', 'did she'], answer: 0, explanation: 'A negative statement takes a positive question tag: "does she?".' },
+  { id: 'gr-25', prompt: 'Choose the correct question tag: Let us go for a walk, ______?', options: ['will we', 'shall we', "don't we", 'aren\'t we'], answer: 1, explanation: 'Sentences beginning with "Let us" take the tag "shall we?".' },
+  { id: 'gr-26', prompt: 'Choose the correct question tag: I am a student, ______?', options: ['am I', "amn't I", "aren't I", "don't I"], answer: 2, explanation: 'The standard negative tag for "I am" is "aren\'t I?".' },
+  { id: 'gr-27', prompt: 'Choose the correct relative pronoun: The boy ______ won the prize is my friend.', options: ['which', 'who', 'whom', 'whose'], answer: 1, explanation: '"Who" is used as the subject relative pronoun for people.' },
+  { id: 'gr-28', prompt: 'Choose the correct relative pronoun: This is the book ______ I bought yesterday.', options: ['who', 'that', 'whose', 'where'], answer: 1, explanation: '"That" (or "which") refers to objects/things.' },
+  { id: 'gr-29', prompt: 'Choose the correct conditional: If you study hard, you ______ pass.', options: ['will', 'would', 'would have', 'had'], answer: 0, explanation: 'Type 1 conditional: If + simple present → will + base verb.' },
+  { id: 'gr-30', prompt: 'Choose the correct conditional: If I were a bird, I ______ fly.', options: ['will', 'would', 'can', 'shall'], answer: 1, explanation: 'Type 2 (imaginary) conditional: If + were → would + base verb.' },
+  { id: 'gr-31', prompt: 'Choose the correct conditional: If he had studied, he ______ passed.', options: ['will have', 'would', 'would have', 'had'], answer: 2, explanation: 'Type 3 conditional: If + past perfect → would have + V3.' },
+  { id: 'gr-32', prompt: 'Choose the correct article: He is ______ honest man.', options: ['a', 'an', 'the', 'no article'], answer: 1, explanation: '"Honest" begins with a silent "h" (vowel sound), so use "an".' },
+  { id: 'gr-33', prompt: 'Choose the correct article: She plays ______ piano beautifully.', options: ['a', 'an', 'the', 'no article'], answer: 2, explanation: 'Use "the" before musical instruments.' },
+  { id: 'gr-34', prompt: 'Choose the correct article: Mount Everest is ______ highest peak in the world.', options: ['a', 'an', 'the', 'no article'], answer: 2, explanation: 'Superlative adjectives take the definite article "the".' },
+  { id: 'gr-35', prompt: 'Choose the correct preposition: The train arrives ______ 6:30 a.m.', options: ['in', 'on', 'at', 'by'], answer: 2, explanation: 'Use "at" for exact clock times.' },
+  { id: 'gr-36', prompt: 'Choose the correct preposition: Our exam is ______ Monday.', options: ['in', 'on', 'at', 'from'], answer: 1, explanation: 'Use "on" for specific days and dates.' },
+  { id: 'gr-37', prompt: 'Choose the correct preposition: Flowers bloom ______ spring.', options: ['in', 'on', 'at', 'to'], answer: 0, explanation: 'Use "in" for months, seasons, and years.' },
+  { id: 'gr-38', prompt: 'Choose the correct passive voice: Someone has stolen my bag.', options: ['My bag was stolen.', 'My bag has been stolen.', 'My bag is stolen.', 'My bag had stolen.'], answer: 1, explanation: 'Present perfect passive: has/have + been + V3.' },
+  { id: 'gr-39', prompt: 'Choose the correct passive voice: Open the door.', options: ['The door is opened.', 'Let the door be opened.', 'The door was opened.', 'You opened the door.'], answer: 1, explanation: 'Imperative active → Let + object + be + V3.' },
+  { id: 'gr-40', prompt: 'Choose the correct reported speech: She said, "I will finish it tomorrow."', options: ['She said that she will finish it tomorrow.', 'She said that she would finish it the next day.', 'She says she would finish it tomorrow.', 'She said that I would finish it the next day.'], answer: 1, explanation: '"Will" → "would" and "tomorrow" → "the next day".' },
+  { id: 'gr-41', prompt: 'Choose the correct reported speech: He asked me, "Where do you live?"', options: ['He asked me where do I live.', 'He asked me where I lived.', 'He asked me where did I live.', 'He asked me that where I lived.'], answer: 1, explanation: 'Wh-questions in indirect speech drop "do/did" and use statement order.' },
+  { id: 'gr-42', prompt: 'Choose the correct linker: ______ it rained heavily, the match continued.', options: ['Because', 'Although', 'So', 'Therefore'], answer: 1, explanation: '"Although" introduces a contrast between two ideas.' },
+  { id: 'gr-43', prompt: 'Choose the correct linker: Work hard ______ you will fail.', options: ['and', 'or else', 'because', 'though'], answer: 1, explanation: '"Or else" shows a warning/consequence.' },
+  { id: 'gr-44', prompt: 'Choose the correct modal: You ______ wear a helmet while riding a bike.', options: ['might', 'must', 'could', 'used to'], answer: 1, explanation: '"Must" expresses strong obligation or safety rule.' },
+  { id: 'gr-45', prompt: 'Choose the correct modal: ______ I come in, Sir?', options: ['Must', 'May', 'Should', 'Would'], answer: 1, explanation: '"May" is used for polite permission.' },
+  { id: 'gr-46', prompt: 'Identify the degree: Iron is more useful than any other metal.', options: ['Positive', 'Comparative', 'Superlative', 'None'], answer: 1, explanation: '"More useful than any other" is the comparative degree.' },
+  { id: 'gr-47', prompt: 'Choose the correct verb: Bread and butter ______ my breakfast.', options: ['are', 'is', 'were', 'have'], answer: 1, explanation: 'When two nouns represent one single dish/idea, use a singular verb.' },
+  { id: 'gr-48', prompt: 'Choose the correct verb: Ten kilometres ______ a long distance to walk.', options: ['are', 'is', 'were', 'have'], answer: 1, explanation: 'Measurements of distance/time/money as a unit take a singular verb.' },
+  { id: 'gr-49', prompt: 'Choose the correct verb: Neither the teacher nor the students ______ present.', options: ['is', 'was', 'were', 'has'], answer: 2, explanation: 'With "neither…nor", the verb agrees with the nearest subject ("students").' },
+  { id: 'gr-50', prompt: 'Choose the correct participle: ______ the noise, the baby woke up.', options: ['Hear', 'Hearing', 'Heard', 'To hear'], answer: 1, explanation: 'The present participle "Hearing" shows a simultaneous action.' },
 ];
 
 export const SPOT_ERRORS: McqItem[] = [
@@ -152,21 +266,70 @@ export const SPOT_ERRORS: McqItem[] = [
   { id: 'se-12', prompt: 'Choose the grammatically correct sentence.', options: ['The two brothers fought with one another.', 'The two brothers fought with each other.', 'The two brothers fought with each others.', 'The two brothers fought with other.'], answer: 1, explanation: '"Each other" is used for two people; "one another" for more than two.' },
   { id: 'se-13', prompt: 'Choose the grammatically correct sentence.', options: ['He is the tallest of the two boys.', 'He is the taller of the two boys.', 'He is taller of the two boys.', 'He is the most tall of the two boys.'], answer: 1, explanation: 'The comparative "taller" is used when comparing two people.' },
   { id: 'se-14', prompt: 'Choose the grammatically correct sentence.', options: ['I prefer coffee than tea.', 'I prefer coffee to tea.', 'I prefer coffee over tea.', 'I prefer coffee from tea.'], answer: 1, explanation: '"Prefer" is followed by "to", not "than".' },
+  { id: 'se-15', prompt: 'Choose the grammatically correct sentence.', options: ['Though he is poor, but he is honest.', 'Though he is poor, he is honest.', 'Though he is poor, yet but he is honest.', 'Though he poor, he honest.'], answer: 1, explanation: 'Never pair "though/although" with "but".' },
+  { id: 'se-16', prompt: 'Choose the grammatically correct sentence.', options: ['He is an university student.', 'He is a university student.', 'He is the university student.', 'He is university student.'], answer: 1, explanation: '"University" starts with the consonant sound /juː/, so use "a".' },
+  { id: 'se-17', prompt: 'Choose the grammatically correct sentence.', options: ['I saw a honest man.', 'I saw an honest man.', 'I saw honest man.', 'I saw the honest men.'], answer: 1, explanation: '"Honest" starts with a vowel sound (silent "h"), so use "an".' },
+  { id: 'se-18', prompt: 'Choose the grammatically correct sentence.', options: ['He is more taller than me.', 'He is taller than me.', 'He is most taller than me.', 'He is more tall than me.'], answer: 1, explanation: 'Avoid double comparatives like "more taller".' },
+  { id: 'se-19', prompt: 'Choose the grammatically correct sentence.', options: ['My cousin brother lives in Delhi.', 'My cousin lives in Delhi.', 'My cousin brother live in Delhi.', 'My brother cousin lives in Delhi.'], answer: 1, explanation: '"Cousin brother/sister" is redundant in standard English.' },
+  { id: 'se-20', prompt: 'Choose the grammatically correct sentence.', options: ['She is good in singing.', 'She is good at singing.', 'She is good on singing.', 'She is good with singing.'], answer: 1, explanation: 'Always use "good at" for skills and subjects.' },
+  { id: 'se-21', prompt: 'Choose the grammatically correct sentence.', options: ['He gave me an useful advice.', 'He gave me useful advice.', 'He gave me many advices.', 'He gave me a useful advices.'], answer: 1, explanation: '"Advice" is uncountable — never use "a/an" or "-s".' },
+  { id: 'se-22', prompt: 'Choose the grammatically correct sentence.', options: ['The luggages are heavy.', 'The luggage is heavy.', 'The luggage are heavy.', 'The luggages is heavy.'], answer: 1, explanation: '"Luggage" is uncountable and always singular.' },
+  { id: 'se-23', prompt: 'Choose the grammatically correct sentence.', options: ['Mathematics are my favourite subject.', 'Mathematics is my favourite subject.', 'Mathematics were my favourite subject.', 'Mathematics have my favourite subject.'], answer: 1, explanation: 'Subjects ending in -s (Mathematics, Physics) take singular verbs.' },
+  { id: 'se-24', prompt: 'Choose the grammatically correct sentence.', options: ['As soon as the bell rang, then the students left.', 'As soon as the bell rang, the students left.', 'As soon as the bell rang, but the students left.', 'As soon the bell rang, the students left.'], answer: 1, explanation: 'Do not add "then" after "as soon as".' },
+  { id: 'se-25', prompt: 'Choose the grammatically correct sentence.', options: ['He is my elder than me.', 'He is older than me.', 'He is more older than me.', 'He is elder than I.'], answer: 1, explanation: 'Use "older than" for comparisons with "than" (not "elder than").' },
+  { id: 'se-26', prompt: 'Choose the grammatically correct sentence.', options: ['I look forward to meet you.', 'I look forward to meeting you.', 'I look forward for meeting you.', 'I look forward meeting you.'], answer: 1, explanation: 'After "look forward to", use the gerund (-ing) form.' },
+  { id: 'se-27', prompt: 'Choose the grammatically correct sentence.', options: ['He congratulated me for my success.', 'He congratulated me on my success.', 'He congratulated me of my success.', 'He congratulated me with my success.'], answer: 1, explanation: 'The correct preposition after "congratulate" is "on".' },
+  { id: 'se-28', prompt: 'Choose the grammatically correct sentence.', options: ['She is suffering with fever.', 'She is suffering from fever.', 'She is suffering by fever.', 'She is suffering of fever.'], answer: 1, explanation: 'Use "suffering from" with illnesses.' },
+  { id: 'se-29', prompt: 'Choose the grammatically correct sentence.', options: ['He entered into the room.', 'He entered the room.', 'He entered to the room.', 'He entered at the room.'], answer: 1, explanation: '"Enter" (meaning go inside) does not take "into".' },
+  { id: 'se-30', prompt: 'Choose the grammatically correct sentence.', options: ['It is raining since morning.', 'It has been raining since morning.', 'It was raining since morning.', 'It rained since morning.'], answer: 1, explanation: 'An action continuing from a past point to now uses present perfect continuous.' },
+  { id: 'se-31', prompt: 'Choose the grammatically correct sentence.', options: ['If I was rich, I would help.', 'If I were rich, I would help.', 'If I am rich, I would help.', 'If I had rich, I would help.'], answer: 1, explanation: 'Use "were" for all subjects in imaginary Type 2 conditionals.' },
+  { id: 'se-32', prompt: 'Choose the grammatically correct sentence.', options: ['He doesn\'t knows the answer.', 'He doesn\'t know the answer.', 'He don\'t know the answer.', 'He doesn\'t knew the answer.'], answer: 1, explanation: 'Use the base verb after "does not / doesn\'t".' },
+  { id: 'se-33', prompt: 'Choose the grammatically correct sentence.', options: ['The sceneries here are lovely.', 'The scenery here is lovely.', 'The scenery here are lovely.', 'The sceneries here is lovely.'], answer: 1, explanation: '"Scenery" is uncountable and takes a singular verb.' },
+  { id: 'se-34', prompt: 'Choose the grammatically correct sentence.', options: ['He is one of the best player.', 'He is one of the best players.', 'He is one of best players.', 'He is one of the good players.'], answer: 1, explanation: '"One of the + superlative" must be followed by a plural noun.' },
+  { id: 'se-35', prompt: 'Choose the grammatically correct sentence.', options: ['Between you and I, this is easy.', 'Between you and me, this is easy.', 'Between I and you, this is easy.', 'Between you and myself, this is easy.'], answer: 1, explanation: 'Prepositions like "between" take object pronouns ("me").' },
+  { id: 'se-36', prompt: 'Choose the grammatically correct sentence.', options: ['My uncle is an European.', 'My uncle is a European.', 'My uncle is European man.', 'My uncle is the European.'], answer: 1, explanation: '"European" starts with the consonant sound /j/, so use "a".' },
+  { id: 'se-37', prompt: 'Choose the grammatically correct sentence.', options: ['He works hard lest he may fail.', 'He works hard lest he should fail.', 'He works hard lest he will fail.', 'He works hard lest he can fail.'], answer: 1, explanation: '"Lest" is followed by "should".' },
+  { id: 'se-38', prompt: 'Choose the grammatically correct sentence.', options: ['The committee have made its decision.', 'The committee has made its decision.', 'The committee has made their decision.', 'The committee are made its decision.'], answer: 1, explanation: 'A collective noun acting as one unit takes a singular verb ("has").' },
+  { id: 'se-39', prompt: 'Choose the grammatically correct sentence.', options: ['I am having two sisters.', 'I have two sisters.', 'I am have two sisters.', 'I having two sisters.'], answer: 1, explanation: '"Have" meaning possession is a stative verb (not continuous).' },
+  { id: 'se-40', prompt: 'Choose the grammatically correct sentence.', options: ['He denied that he did not steal it.', 'He denied that he had stolen it.', 'He denied that he not stole it.', 'He denied never stealing it.'], answer: 1, explanation: '"Denied" already carries a negative meaning — avoid double negatives.' },
+  { id: 'se-41', prompt: 'Choose the grammatically correct sentence.', options: ['She insisted to pay the bill.', 'She insisted on paying the bill.', 'She insisted for paying the bill.', 'She insisted at paying the bill.'], answer: 1, explanation: 'Use "insist on + V-ing".' },
+  { id: 'se-42', prompt: 'Choose the grammatically correct sentence.', options: ['No sooner I reached home than it rained.', 'No sooner did I reach home than it rained.', 'No sooner did I reach home when it rained.', 'No sooner I reach home than it rained.'], answer: 1, explanation: '"No sooner" requires inversion ("did I reach") paired with "than".' },
+  { id: 'se-43', prompt: 'Choose the grammatically correct sentence.', options: ['The police is investigating the case.', 'The police are investigating the case.', 'The polices are investigating the case.', 'The police was investigating the case.'], answer: 1, explanation: '"Police" is always plural and takes "are".' },
+  { id: 'se-44', prompt: 'Choose the grammatically correct sentence.', options: ['He is junior than his colleague.', 'He is junior to his colleague.', 'He is junior from his colleague.', 'He is junior over his colleague.'], answer: 1, explanation: 'Latin comparatives (junior, senior, superior, inferior) take "to".' },
+  { id: 'se-45', prompt: 'Choose the grammatically correct sentence.', options: ['Please repeat the sentence again.', 'Please repeat the sentence.', 'Please again repeat the sentence.', 'Please repeat back the sentence.'], answer: 1, explanation: '"Repeat again" is redundant.' },
+  { id: 'se-46', prompt: 'Choose the grammatically correct sentence.', options: ['He died from cancer.', 'He died of cancer.', 'He died with cancer.', 'He died by cancer.'], answer: 1, explanation: 'Use "die of" for diseases.' },
+  { id: 'se-47', prompt: 'Choose the grammatically correct sentence.', options: ['Walking along the road, a car hit him.', 'While he was walking along the road, a car hit him.', 'Walking along the road, hit by a car.', 'A car walking along the road hit him.'], answer: 1, explanation: 'Avoid dangling participles by clearly naming the subject ("While he was walking…").' },
+  { id: 'se-48', prompt: 'Choose the grammatically correct sentence.', options: ['She is married with a doctor.', 'She is married to a doctor.', 'She is married by a doctor.', 'She is married for a doctor.'], answer: 1, explanation: 'The correct preposition is "married to".' },
+  { id: 'se-49', prompt: 'Choose the grammatically correct sentence.', options: ['He is an one-eyed man.', 'He is a one-eyed man.', 'He is one-eyed man.', 'He is the one-eyed men.'], answer: 1, explanation: '"One" begins with the consonant sound /w/, so use "a".' },
+  { id: 'se-50', prompt: 'Choose the grammatically correct sentence.', options: ['Everyone must do their own work carefully.', 'Everyone must do his or her own work carefully.', 'Everyone have to do their work.', 'Everyone must does their work.'], answer: 1, explanation: 'In formal SSLC grammar, singular "everyone" pairs with "his or her".' },
 ];
+
+function deterministicShuffle<T>(items: T[], seed: number): T[] {
+  const arr = [...items];
+  let s = seed + 1;
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    s = (s * 1664525 + 1013904223) % 4294967296;
+    const j = s % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 export function getSynonymMcqs(): McqItem[] {
   return STUDY_SYNONYMS.map((item, index) => {
-    const distractors = STUDY_SYNONYMS.filter((w) => w.word !== item.word)
-      .sort(() => Math.random() - 0.5)
+    const distractors = deterministicShuffle(
+      STUDY_SYNONYMS.filter((w) => w.word !== item.word && w.meaning !== item.meaning),
+      index * 31 + 7,
+    )
       .slice(0, 3)
       .map((w) => w.meaning);
-    const options = [item.meaning, ...distractors];
+    const options = deterministicShuffle([item.meaning, ...distractors], index * 17 + 3);
     return {
       id: `syn-${index + 1}-${item.word}`,
       unit: item.unit,
       prompt: `Choose the synonym of "${item.word}".`,
       options,
-      answer: 0,
+      answer: options.indexOf(item.meaning),
       explanation: `"${item.word}" means "${item.meaning}".`,
     };
   });
@@ -174,17 +337,19 @@ export function getSynonymMcqs(): McqItem[] {
 
 export function getAntonymMcqs(): McqItem[] {
   return STUDY_ANTONYMS.map((item, index) => {
-    const distractors = STUDY_ANTONYMS.filter((w) => w.word !== item.word)
-      .sort(() => Math.random() - 0.5)
+    const distractors = deterministicShuffle(
+      STUDY_ANTONYMS.filter((w) => w.word !== item.word && w.meaning !== item.meaning),
+      index * 29 + 11,
+    )
       .slice(0, 3)
       .map((w) => w.meaning);
-    const options = [item.meaning, ...distractors];
+    const options = deterministicShuffle([item.meaning, ...distractors], index * 19 + 5);
     return {
       id: `ant-${index + 1}-${item.word}`,
       unit: item.unit,
       prompt: `Choose the antonym of "${item.word}".`,
       options,
-      answer: 0,
+      answer: options.indexOf(item.meaning),
       explanation: `The antonym of "${item.word}" is "${item.meaning}".`,
     };
   });

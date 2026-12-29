@@ -5,17 +5,21 @@ import {
   Cloud,
   CloudOff,
   FilePenLine,
+  FileText,
   Flag,
   HardDrive,
   Headphones,
   Layers,
   RefreshCw,
+  Sparkles,
   TrendingUp,
   Zap,
 } from 'lucide-react';
+import { CramSheetView } from '../components/visual-lab/CramSheetView';
 import { HardQueueStudio } from '../components/visual-lab/HardQueueStudio';
 import { MemoriterCoach } from '../components/visual-lab/MemoriterCoach';
 import { ParagraphBlueprints } from '../components/visual-lab/ParagraphBlueprints';
+import { PoemAppreciationLab } from '../components/visual-lab/PoemAppreciationLab';
 import { QuickRecallGames } from '../components/visual-lab/QuickRecallGames';
 import { ScoreBoosterChart } from '../components/visual-lab/ScoreBoosterChart';
 import { TravelAudioPlayer } from '../components/visual-lab/TravelAudioPlayer';
@@ -26,13 +30,15 @@ import { cn } from '../lib/utils';
 
 type LabTab =
   | 'memoriter'
+  | 'poemlab'
   | 'grammar'
   | 'blueprints'
   | 'games'
   | 'audio'
   | 'writing'
   | 'hard'
-  | 'roi';
+  | 'roi'
+  | 'cram';
 
 export function VisualLabPage() {
   const [tab, setTab] = useState<LabTab>('memoriter');
@@ -47,6 +53,7 @@ export function VisualLabPage() {
 
   const tabs: { id: LabTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'memoriter', label: 'Memoriter Coach', icon: <Brain size={15} /> },
+    { id: 'poemlab', label: 'Poem Lab', icon: <Sparkles size={15} /> },
     { id: 'grammar', label: 'Grammar Lab', icon: <Layers size={15} /> },
     { id: 'blueprints', label: 'Blueprints', icon: <BookMarked size={15} /> },
     { id: 'games', label: 'Speed & Match', icon: <Zap size={15} /> },
@@ -54,17 +61,18 @@ export function VisualLabPage() {
     { id: 'writing', label: 'Writing & Map', icon: <FilePenLine size={15} /> },
     { id: 'hard', label: 'Hard Queue', icon: <Flag size={15} />, badge: hardCount || undefined },
     { id: 'roi', label: 'Score Booster', icon: <TrendingUp size={15} /> },
+    { id: 'cram', label: 'Cram Sheet', icon: <FileText size={15} /> },
   ];
 
   return (
     <div className="space-y-6">
-      <section className="card p-5 sm:p-7">
+      <section className="no-print card p-5 sm:p-7">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow">Visual Lab · Study fast, score high</p>
             <h1 className="mt-1 font-display text-3xl font-bold text-ink">Interactive Recall & Grammar Studio</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-              Learn guaranteed-mark poems, visual grammar rules, 5-anchor blueprints, hands-free audio, writing frames, and score-ROI tools — all synced with your progress.
+              Learn guaranteed-mark poems, rhyme & poetic devices, visual grammar, 5-anchor blueprints, hands-free audio, writing frames, and a printable exam-eve cram sheet.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -106,6 +114,7 @@ export function VisualLabPage() {
       </section>
 
       {tab === 'memoriter' && <MemoriterCoach />}
+      {tab === 'poemlab' && <PoemAppreciationLab />}
       {tab === 'grammar' && <VisualGrammarLab />}
       {tab === 'blueprints' && <ParagraphBlueprints />}
       {tab === 'games' && <QuickRecallGames />}
@@ -113,6 +122,7 @@ export function VisualLabPage() {
       {tab === 'writing' && <WritingFrameStudio />}
       {tab === 'hard' && <HardQueueStudio onJump={(next) => setTab(next)} />}
       {tab === 'roi' && <ScoreBoosterChart onJump={(next) => setTab(next)} />}
+      {tab === 'cram' && <CramSheetView />}
     </div>
   );
 }
