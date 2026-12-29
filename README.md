@@ -1,1 +1,120 @@
-# sslc_10_english
+# Magizh English — SSLC 2027
+
+A free exam-preparation app for Tamil Nadu State Board Class 10 English (SSLC 2027 batch). The repository is split into two independent packages:
+
+```text
+frontend/   standalone React + Vite app
+backend/    standalone Node + TypeScript API (Express + PostgreSQL schema)
+Logo/       source logo assets
+PYQ/        previous-year question paper PDFs (scanned)
+Study_Material/  TN Class 10 English textbook PDF
+```
+
+## Frontend
+
+The frontend can be developed, built and deployed on its own.
+
+### What is included
+
+- **Dashboard** — countdown, overall progress, unit-wise progress, exam blueprint and quick links.
+- **7 units** — prose, poem, supplementary reader and grammar for every unit:
+  - His First Flight · Life · The Tempest
+  - The Night the Ghost Got In · The Grumble Family · Zigzag
+  - Empowered Women Navigating the World · I Am Every Woman · The Story of Mulan
+  - The Attic · The Ant and the Cricket · The Aged Mother
+  - Tech Bloomers · The Secret of the Machines · A Day in 2889 of an American Journalist
+  - The Last Lesson · No Men Are Foreign · The Little Hero of Holland
+  - The Dying Detective · The House on Elm Street · A Dilemma
+- **Unit notes** — author/poet information, summaries, characters, key points, glossary, poetic devices and question banks with model answers.
+- **Practice hubs** — one-marks, grammar MCQs, spot the errors, synonyms, antonyms, prose/poem/supplementary Q&A, memoriter poems and writing tasks.
+- **Mock exams** — three full 100-mark, 47-question, 3-hour model papers with timer, question palette, auto-saved draft, MCQ auto-scoring, model answers and self-evaluation.
+- **Progress** — XP, streak, accuracy, unit coverage, practice breakdown, mock exam history and bookmarks.
+- **Auth & admin preview** — demo Google/guest sign-in and an Admin Studio preview (local-only in V1).
+
+### Run
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The Vite dev server proxies `/api` to `http://localhost:4000`.
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm run typecheck` | Run TypeScript checks |
+
+## Backend
+
+The backend is an independent Express + TypeScript API that can run with or without a database. PostgreSQL support is wired through `pg` and a ready schema is in `backend/db/schema.sql`.
+
+### Run
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The API starts on `http://localhost:4000`.
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/health` | Service and database status |
+| `GET /api/meta` | App metadata and exam blueprint |
+| `GET /api/units` | Unit catalogue |
+| `GET /api/units/:id` | One unit |
+| `POST /api/auth/google` | Verify a Google ID token (requires `GOOGLE_CLIENT_ID`) |
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the API with watch mode (`tsx`) |
+| `npm run build` | Compile TypeScript to `dist/` |
+| `npm run start` | Run the compiled API |
+| `npm run typecheck` | Run TypeScript checks |
+
+### Database (optional for now)
+
+Set `DATABASE_URL` in `backend/.env` and apply the schema:
+
+```bash
+psql "$DATABASE_URL" -f db/schema.sql
+```
+
+## Deploying on Vercel
+
+Deploy the two packages as two separate Vercel projects from this repository:
+
+| Setting | Frontend project | Backend project |
+| --- | --- | --- |
+| Root Directory | `frontend` | `backend` |
+| Framework Preset | Vite | Other |
+| Build Command | `npm run build` | `npm run build` |
+| Output Directory | `dist` | leave default |
+
+- **Frontend** includes `frontend/vercel.json` so client-side routes fall back to `index.html`.
+- **Backend** exports the Express app through `backend/api/index.ts` and routes all requests to it via `backend/vercel.json`.
+- Set these Backend environment variables in Vercel:
+  - `CLIENT_ORIGIN` — comma-separated frontend origins (for example `https://your-frontend.vercel.app`)
+  - `DATABASE_URL` — Neon PostgreSQL connection string (optional until DB-backed content is enabled)
+  - `GOOGLE_CLIENT_ID` — Google OAuth client ID (optional until OAuth is enabled)
+- `PORT` is only used for local development and does not need to be set on Vercel.
+
+## Content and exam blueprint
+
+- Content is curated from the TN SCERT Class 10 English textbook (`Study_Material/10th_English_Text.pdf`).
+- Mock papers follow the 2025–26 SSLC English pattern: Part I 14 × 1, Part II any 10 of 14 × 2, Part III any 10 of 17 × 5, Part IV 2 × 8. The blueprint is data-driven in `frontend/src/data/exam.ts` so it can be updated when the official 2027 blueprint is published.
+- Previous-year papers are in `PYQ/` (2022, 2023, 2024 with answer key, 2025). They are scanned PDFs and still need transcription/review before being added as practice sets.
+
+## Next phase
+
+- Connect the frontend to the backend API and replace local seed data with database-backed content
+- Google OAuth end-to-end with the `users` table
+- Server-backed admin CMS with review queue and PDF import jobs
+- Digitised PYQ practice sets and official 2027 blueprint
+- Tamil explanations / glossary support
