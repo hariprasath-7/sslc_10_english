@@ -32,7 +32,7 @@ def upsert_google_user(
     name: str,
     picture: str | None,
 ) -> dict | None:
-    """Persist a Google user in Supabase Postgres when configured.
+    """Persist a Google user in Neon Postgres when configured.
 
     Returns the stored user row, or None when no database is configured or the
     database is unavailable (auth still works with a token-only identity).

@@ -17,10 +17,10 @@ def load_schema_statements() -> list[str]:
 
 
 def ensure_schema() -> bool:
-    """Create tables/indexes/RLS on first database use (idempotent)."""
+    """Create tables/indexes on first database use (idempotent)."""
     global _schema_ready
 
-    if not settings.database_url:
+    if not settings.migration_database_url:
         return False
     if _schema_ready:
         return True
@@ -32,7 +32,7 @@ def ensure_schema() -> bool:
         import psycopg
 
         with psycopg.connect(
-            settings.database_url,
+            settings.migration_database_url,
             connect_timeout=8,
             autocommit=True,
             prepare_threshold=None,
@@ -47,6 +47,6 @@ def ensure_schema() -> bool:
 
 if __name__ == "__main__":
     if ensure_schema():
-        print(f"Database schema applied via {settings.database_provider}.")
+        print(f"Neon/PostgreSQL schema applied via {settings.database_provider}.")
     else:
-        print("DATABASE_URL / POSTGRES_URL is not configured; nothing to apply.")
+        print("DATABASE_URL / DATABASE_URL_UNPOOLED is not configured; nothing to apply.")
